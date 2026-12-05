@@ -1,0 +1,2056 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>통합사회2 실전 마스터 퀴즈 (IV~V단원)</title>
+  <style>
+    :root {
+      --bg-page: #F6F1EB;
+      --bg-surface: #FFFDF9;
+      --bg-surface-sub: #EFE6DB;
+      --bg-hover: #E7DACA;
+      --primary: #5D3A24;
+      --primary-hover: #462A19;
+      --accent: #A06235;
+      --accent-soft: #EEDCC9;
+      --text-main: #2A1B12;
+      --text-sub: #6B5344;
+      --text-muted: #937B6B;
+      --border: #DCCBB8;
+      --correct-bg: #E5F0E6;
+      --correct-border: #4F8A5B;
+      --correct-text: #1F4E29;
+      --wrong-bg: #F9E6E3;
+      --wrong-border: #C25949;
+      --wrong-text: #7A2317;
+      --shadow-sm: 0 2px 8px rgba(42, 27, 18, 0.06);
+      --shadow-md: 0 8px 24px rgba(42, 27, 18, 0.10);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4B2E1E 0%, #6D462F 100%);
+      color: #FFFDF9;
+      padding: 18px 24px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background-color: rgba(255, 253, 249, 0.16);
+      border: 1px solid rgba(255, 253, 249, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .sync-status {
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 253, 249, 0.14);
+      color: #F4E8DC;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 253, 249, 0.12);
+      color: #FFFDF9;
+      border: 1px solid rgba(255, 253, 249, 0.25);
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 253, 249, 0.24);
+    }
+
+    main {
+      max-width: 960px;
+      width: 100%;
+      margin: 28px auto 60px;
+      padding: 0 20px;
+      flex: 1;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 시작 화면 */
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 780px) {
+      .welcome-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 22px;
+      }
+    }
+
+    .welcome-title {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.3;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .welcome-desc {
+      color: var(--text-sub);
+      font-size: 0.98rem;
+      margin-bottom: 24px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .feature-list li {
+      background-color: var(--bg-surface-sub);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.93rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .feature-icon {
+      font-weight: 800;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .start-box {
+      background-color: var(--bg-surface-sub);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus {
+      border-color: var(--primary);
+    }
+
+    .form-hint {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background-color: var(--primary);
+      color: #FFFDF9;
+      border: none;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-surface-sub);
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--accent);
+    }
+
+    /* 퀴즈 진행 화면 */
+    .quiz-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .mode-pill {
+      background-color: var(--accent-soft);
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-pill.retry {
+      background-color: var(--wrong-bg);
+      color: var(--wrong-text);
+      border-color: var(--wrong-border);
+    }
+
+    .quiz-meta {
+      display: flex;
+      gap: 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background-color: var(--bg-surface-sub);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--primary) 100%);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .q-nav-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 24px;
+    }
+
+    .q-dot {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-sub);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .q-dot.answered {
+      background-color: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--primary);
+    }
+
+    .q-dot.active {
+      background-color: var(--primary);
+      border-color: var(--primary);
+      color: #FFFDF9;
+    }
+
+    .question-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-number {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .q-unit-tag {
+      font-size: 0.8rem;
+      background-color: var(--bg-surface-sub);
+      color: var(--text-sub);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-weight: 600;
+    }
+
+    .q-stem {
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 16px;
+      word-break: keep-all;
+    }
+
+    .q-passage {
+      background-color: var(--bg-surface-sub);
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      white-space: pre-line;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.15s;
+      line-height: 1.5;
+    }
+
+    .option-btn:hover {
+      background-color: var(--bg-surface-sub);
+      border-color: var(--accent);
+    }
+
+    .option-btn.selected {
+      background-color: var(--accent-soft);
+      border-color: var(--primary);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(93, 58, 36, 0.12);
+    }
+
+    .option-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--bg-surface-sub);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.selected .option-num {
+      background-color: var(--primary);
+      color: #FFFDF9;
+      border-color: var(--primary);
+    }
+
+    .quiz-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+
+    .quiz-controls .btn-group {
+      display: flex;
+      gap: 10px;
+    }
+
+    /* 결과 및 해설 화면 */
+    .result-banner {
+      background: linear-gradient(135deg, #5D3A24 0%, #7C5136 100%);
+      color: #FFFDF9;
+      border-radius: var(--radius-md);
+      padding: 28px;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .result-banner h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .score-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      background-color: rgba(255, 253, 249, 0.14);
+      border: 1px solid rgba(255, 253, 249, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      opacity: 0.88;
+    }
+
+    .stat-val {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .result-actions > button {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .btn-retry {
+      background-color: var(--wrong-border);
+      color: #FFFDF9;
+      border: none;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-retry:hover {
+      opacity: 0.9;
+    }
+
+    .filter-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-tab {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface-sub);
+      color: var(--text-sub);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-tab.active {
+      background-color: var(--primary);
+      color: #FFFDF9;
+      border-color: var(--primary);
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .review-item {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background-color: var(--bg-surface);
+    }
+
+    .review-item.is-correct {
+      border-left: 6px solid var(--correct-border);
+    }
+
+    .review-item.is-wrong {
+      border-left: 6px solid var(--wrong-border);
+    }
+
+    .review-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .review-badge.correct {
+      background-color: var(--correct-bg);
+      color: var(--correct-text);
+    }
+
+    .review-badge.wrong {
+      background-color: var(--wrong-bg);
+      color: var(--wrong-text);
+    }
+
+    .review-stem {
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 10px;
+    }
+
+    .review-options {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    .review-options li {
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface-sub);
+    }
+
+    .review-options li.ans-correct {
+      background-color: var(--correct-bg);
+      color: var(--correct-text);
+      font-weight: 700;
+      border: 1px solid var(--correct-border);
+    }
+
+    .review-options li.ans-wrong {
+      background-color: var(--wrong-bg);
+      color: var(--wrong-text);
+      font-weight: 700;
+      border: 1px solid var(--wrong-border);
+      text-decoration: line-through;
+    }
+
+    .explanation-box {
+      background-color: #FBF6F0;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--text-sub);
+    }
+
+    .explanation-box strong {
+      color: var(--primary);
+    }
+
+    /* 랭킹 보드 */
+    .ranking-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ranking-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    .ranking-table th {
+      background-color: var(--bg-surface-sub);
+      color: var(--primary);
+      font-weight: 800;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .ranking-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .ranking-table tr.me-row {
+      background-color: var(--accent-soft);
+      font-weight: 700;
+    }
+
+    .rank-medal {
+      display: inline-block;
+      min-width: 28px;
+      text-align: center;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background-color: var(--bg-surface-sub);
+      color: var(--primary);
+    }
+
+    .rank-1 { background-color: #D4AF37; color: #2A1B12; }
+    .rank-2 { background-color: #C0C0C0; color: #2A1B12; }
+    .rank-3 { background-color: #CD7F32; color: #FFFDF9; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-sub);
+      background-color: var(--bg-surface-sub);
+      border-radius: var(--radius-md);
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-badge">통합사회2</span>
+        <h1>IV~V단원 실전 연습 문제 은행</h1>
+      </div>
+      <div class="header-actions">
+        <span id="syncStatusBadge" class="sync-status">랭킹 연동 준비 중...</span>
+        <button type="button" class="btn-ghost" onclick="showView('welcome')">홈으로</button>
+        <button type="button" class="btn-ghost" onclick="openRanking()">참여자 랭킹</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. 시작 화면 -->
+    <section id="view-welcome" class="card">
+      <div class="welcome-grid">
+        <div>
+          <h2 class="welcome-title">2학기 2회 정기시험 대비<br />50문항 무작위 실전 훈련</h2>
+          <p class="welcome-desc">
+            학습 자료(IV. 세계화와 평화 ~ V. 미래와 지속가능한 삶)의 핵심 개념과 출제 포인트를 바탕으로 엄선한 50문항 문제 은행입니다.
+          </p>
+          <ul class="feature-list">
+            <li>
+              <span class="feature-icon">01</span>
+              <div><strong>매 회차 무작위 15문항 출제:</strong> 50개의 5지 선다 문제 은행에서 매번 새로운 조합으로 15문제가 출제됩니다.</div>
+            </li>
+            <li>
+              <span class="feature-icon">02</span>
+              <div><strong>즉시 채점 및 오답 해설:</strong> 제출 즉시 점수와 함께 모든 문항의 정답 근거와 오답 함정을 안내합니다.</div>
+            </li>
+            <li>
+              <span class="feature-icon">03</span>
+              <div><strong>틀린 문제 집중 재도전:</strong> 틀린 문항만 따로 추출하여 완벽히 이해할 때까지 반복해서 다시 풀 수 있습니다.</div>
+            </li>
+            <li>
+              <span class="feature-icon">04</span>
+              <div><strong>닉네임 기반 실시간 랭킹:</strong> 별도의 개인정보 없이 나만의 닉네임으로 참여자 간 순위를 확인할 수 있습니다.</div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="start-box">
+          <div>
+            <h3 style="color: var(--primary); margin-bottom: 16px; font-size: 1.15rem;">응시자 닉네임 등록</h3>
+            <div class="form-group">
+              <label for="inputNickname">닉네임</label>
+              <input type="text" id="inputNickname" class="form-input" placeholder="예: 지리마스터, 세계시민204" maxlength="16" />
+              <p class="form-hint">실명·학번 대신 랭킹 보드에 표시될 자유로운 닉네임을 입력해 주세요.</p>
+            </div>
+          </div>
+
+          <div>
+            <button type="button" class="btn-primary" onclick="startNewQuiz()">새로운 15문제 세트 시작하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 퀴즈 풀이 화면 -->
+    <section id="view-quiz" class="card hidden">
+      <div class="quiz-topbar">
+        <span id="quizModePill" class="mode-pill">실전 세트 (무작위 15문항)</span>
+        <div class="quiz-meta">
+          <span id="playerLabel">응시자: -</span>
+          <span id="timerLabel">경과 시간: 00:00</span>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="progressFill" class="progress-fill"></div>
+      </div>
+
+      <div id="qNavDots" class="q-nav-dots"></div>
+
+      <div class="question-header">
+        <span id="qNumber" class="q-number">문제 1 / 15</span>
+        <span id="qUnitTag" class="q-unit-tag">IV. 세계화와 평화</span>
+      </div>
+
+      <div id="qStem" class="q-stem"></div>
+      <div id="qPassage" class="q-passage hidden"></div>
+      <div id="optionsList" class="options-list"></div>
+
+      <div class="quiz-controls">
+        <button type="button" class="btn-secondary" id="btnPrev" onclick="moveQuestion(-1)">← 이전 문제</button>
+        <div class="btn-group">
+          <button type="button" class="btn-secondary" id="btnNext" onclick="moveQuestion(1)">다음 문제 →</button>
+          <button type="button" class="btn-primary" id="btnSubmit" style="width: auto; padding: 12px 24px;" onclick="submitQuiz()">제출 및 채점하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 결과 및 오답 풀이 화면 -->
+    <section id="view-result" class="card hidden">
+      <div class="result-banner">
+        <h2 id="resultTitle">학습 결과 리포트</h2>
+        <p id="resultSubtitle">수고하셨습니다! 아래에서 정답과 오답 해설을 확인하세요.</p>
+        <div class="score-stats">
+          <div class="stat-box">
+            <div class="stat-label">환산 점수</div>
+            <div id="statScore" class="stat-val">0점</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">정답 수</div>
+            <div id="statCorrect" class="stat-val">0 / 15</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">소요 시간</div>
+            <div id="statTime" class="stat-val">00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button type="button" id="btnRetryWrong" class="btn-retry hidden" onclick="startWrongRetry()">
+          틀린 문제만 다시 풀기 (0문항)
+        </button>
+        <button type="button" class="btn-primary" style="flex: 1;" onclick="startNewQuiz()">
+          새로운 15문제 무작위 도전
+        </button>
+        <button type="button" class="btn-secondary" onclick="openRanking()">
+          참여자 랭킹 확인
+        </button>
+      </div>
+
+      <div class="filter-bar">
+        <h3 style="color: var(--primary); font-size: 1.1rem;">문항별 정·오답 및 해설</h3>
+        <div class="filter-tabs">
+          <button type="button" class="filter-tab active" data-filter="all" onclick="filterReview('all', this)">전체 보기</button>
+          <button type="button" class="filter-tab" data-filter="wrong" onclick="filterReview('wrong', this)">오답만 보기</button>
+          <button type="button" class="filter-tab" data-filter="correct" onclick="filterReview('correct', this)">정답만 보기</button>
+        </div>
+      </div>
+
+      <div id="reviewList" class="review-list"></div>
+    </section>
+
+    <!-- 4. 참여자 랭킹 화면 -->
+    <section id="view-ranking" class="card hidden">
+      <div class="ranking-header">
+        <div>
+          <h2 style="color: var(--primary); font-size: 1.4rem;">참여자 실시간 랭킹</h2>
+          <p id="rankingSubDesc" style="color: var(--text-sub); font-size: 0.9rem;">
+            정규 15문제 세트 기준 최고 기록 순위입니다. (동점 시 풀이 시간이 짧은 순)
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <button type="button" class="btn-secondary" onclick="refreshRanking()">새로고침</button>
+          <button type="button" class="btn-primary" style="width: auto; padding: 10px 18px;" onclick="startNewQuiz()">문제 풀러 가기</button>
+        </div>
+      </div>
+
+      <div id="rankingContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // [Google 스프레드시트 실시간 랭킹 연동 URL]
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1ycKsqEwUIZ2Iiu_33yRZG9Rh557wu4VbzP3pbkQPpuSpKvN7ylFKeg9Scby0_vZWaA/exec";
+
+    // =========================================================================
+    // [50문항 5지 선다 문제 은행] (학습지 전 범위 수록)
+    // =========================================================================
+    const QUESTION_BANK = [
+      // --- IV-01. 세계화의 양상과 문제 (1~9) ---
+      {
+        id: 1,
+        unit: "IV-01. 세계화의 양상과 문제",
+        stem: "세계도시에 대한 설명으로 옳지 않은 것은?",
+        options: [
+          "세계의 중심지 역할을 하는 도시를 말한다.",
+          "정치, 경제, 문화 등 다양한 측면에서 영향력을 행사한다.",
+          "국제 금융 업무 기능과 소비자 서비스 기능이 집중되어 있다.",
+          "국제기구의 본부가 자리 잡아 국제 사회의 의사 결정이 이루어진다.",
+          "다른 지역과 활발하게 상호 작용을 하여 다양한 분야의 문화 활동을 주도한다."
+        ],
+        answer: 2,
+        explanation: "세계도시에는 국제 금융 업무 기능과 법률·회계·컨설팅·광고 등 기업 활동을 지원하는 '생산자 서비스 기능' 및 다국적 기업 본사가 집중되어 있습니다."
+      },
+      {
+        id: 2,
+        unit: "IV-01. 세계화의 양상과 문제",
+        stem: "다음 사례를 통해 파악할 수 있는 핵심 개념으로 가장 적절한 것은?",
+        passage: "• 일본 삿포로는 '눈의 왕국'으로 불릴 만큼 눈이 많이 내리는 곳이다. 삿포로는 이러한 지역적 특성을 살려 해마다 삿포로 눈 축제를 개최하여 전 세계 방문객을 유치하고 있다.\n• 에스파냐의 바르셀로나에는 사그라다 파밀리아 성당, 카사 밀라 등 독창적인 건축물이 있어 매년 수많은 외국인이 찾는다.",
+        options: [
+          "지역화",
+          "문화 획일화",
+          "공간적 분업",
+          "지리적 표시제",
+          "문화 소멸"
+        ],
+        answer: 0,
+        explanation: "한 지역의 특수한 문화·자연적 요소들이 지역 수준을 넘어 세계적으로 가치를 인정받는 현상을 '지역화'라고 합니다."
+      },
+      {
+        id: 3,
+        unit: "IV-01. 세계화의 양상과 문제",
+        stem: "세계화에 따른 문제점으로 옳은 설명만을 <보기>에서 고른 것은?",
+        passage: "ㄱ. 국가 간 무역 증가로 증대된 부가 일부 선진국에 집중되어 빈부 격차가 심화한다.\nㄴ. 문화 교류가 활발해지면서 사람들의 생활 양식이 점차 유사해지는 문화 획일화가 나타난다.\nㄷ. 약소국이나 원주민의 고유문화가 확산되면서 전 세계의 문화 다양성이 크게 증대된다.\nㄹ. 모든 인류가 추구하는 특수 윤리와 특정 사회에서만 중시되는 보편 윤리가 충돌한다.",
+        options: [
+          "ㄱ, ㄴ",
+          "ㄱ, ㄷ",
+          "ㄴ, ㄷ",
+          "ㄴ, ㄹ",
+          "ㄷ, ㄹ"
+        ],
+        answer: 0,
+        explanation: "ㄷ: 선진국 문화의 상품화로 약소국 고유문화가 사라져 문화 다양성이 감소합니다. ㄹ: 인류 공통의 가치는 '보편 윤리', 특정 사회의 규범은 '특수 윤리'입니다."
+      },
+      {
+        id: 4,
+        unit: "IV-01. 세계화의 양상과 문제",
+        stem: "세계화의 등장 배경으로 옳은 것을 <보기>에서 모두 고른 것은?",
+        passage: "ㄱ. 보호 무역 정책의 전면 확대\nㄴ. 항공·해상 등 교통수단의 발달\nㄷ. 인터넷 등 정보 통신 기술의 발전\nㄹ. 세계 무역 기구(WTO)의 출범과 자유 무역 확대",
+        options: [
+          "ㄱ, ㄴ",
+          "ㄱ, ㄷ",
+          "ㄴ, ㄹ",
+          "ㄱ, ㄷ, ㄹ",
+          "ㄴ, ㄷ, ㄹ"
+        ],
+        answer: 4,
+        explanation: "세계화는 교통·통신 기술의 발달과 세계 무역 기구(WTO) 출범에 따른 자유 무역 확대를 배경으로 가속화되었습니다."
+      },
+      {
+        id: 5,
+        unit: "IV-01. 세계화의 양상과 문제",
+        stem: "우리나라에 본사를 둔 다국적 기업이 중국에 생산 거점을 마련했음에도 미국 조지아주 등 선진국 내에 전기차 생산 공장을 추가로 설립하는 가장 적절한 이유는?",
+        options: [
+          "단순 조립을 위한 1인당 인건비가 가장 저렴하기 때문이다.",
+          "국제기구의 본부와 국제회의가 집중되어 있기 때문이다.",
+          "관세 부과나 규제와 같은 무역 장벽을 극복하기 위해서이다.",
+          "원주민의 고유한 문화를 상품화하여 수출하기 위해서이다.",
+          "본사가 위치한 본국에 대한 경제적 의존도를 낮추기 위해서이다."
+        ],
+        answer: 2,
+        explanation: "다국적 기업은 일반적으로 인건비가 저렴한 개발 도상국에 생산 공장을 세우지만, 수입 규제나 높은 관세 등 무역 장벽을 피하기 위해 선진국 현지에도 공장을 세웁니다."
+      },
+      {
+        id: 6,
+        unit: "IV-01. 세계화의 양상과 문제",
+        stem: "우리나라의 제주 한라봉, 이탈리아의 고르곤졸라 치즈처럼 상품의 품질이나 명성이 특정 지역의 지리적 특성에서 비롯되는 경우 그 지역의 생산품임을 증명하고 표시하는 제도는?",
+        options: [
+          "공정 무역 인증제",
+          "탄소 국경 조정 제도",
+          "지리적 표시제",
+          "온실가스 배출권 거래제",
+          "생산자 서비스 인증제"
+        ],
+        answer: 2,
+        explanation: "지리적 표시제는 특정 지역의 지리적 특성에서 비롯된 우수한 특산품을 보호하고 세계화 시대의 지역 경쟁력을 높이는 제도입니다."
+      },
+      {
+        id: 7,
+        unit: "IV-01. 세계화의 양상과 문제",
+        stem: "다국적 기업의 공간적 분업에 대한 설명으로 가장 적절한 것은?",
+        options: [
+          "본사는 저렴한 노동력을 확보하기 위해 개발 도상국 농촌에 입지한다.",
+          "연구·개발(R&D) 기능은 자본과 고급 기술력을 갖춘 선진국에 주로 입지한다.",
+          "생산 공장은 핵심 경영 의사 결정을 위해 본국의 대도시에만 집중 배치한다.",
+          "기업의 규모가 축소되면서 모든 기능을 한 지역으로 통합하는 현상을 말한다.",
+          "경영의 효율성보다는 자선 활동과 지역 문화 보존만을 최우선 목표로 삼는다."
+        ],
+        answer: 1,
+        explanation: "다국적 기업은 경영 효율과 이윤 극대화를 위해 본사는 본국 대도시, 연구소는 기술력이 풍부한 선진국, 생산 공장은 인건비가 저렴한 개발 도상국에 분리 배치합니다."
+      },
+      {
+        id: 8,
+        unit: "IV-01. 세계화의 양상과 문제",
+        stem: "세계화에 따른 보편 윤리와 특수 윤리 간 갈등을 해결하기 위한 바람직한 자세로 옳은 것은?",
+        options: [
+          "특수 윤리를 지키기 위해 인권과 자유 같은 보편적 가치를 전면 부정한다.",
+          "자국 문화의 우월성을 바탕으로 외래문화를 무비판적으로 전면 수용한다.",
+          "보편적 가치를 기준으로 각 사회의 특수 윤리를 성찰하고 맥락을 고려한다.",
+          "이주민의 고유문화는 주류 사회의 문화와 충돌하므로 무조건 금지한다.",
+          "특정 사회에서만 공유되는 관습을 인류 보편의 규범보다 항상 우선시한다."
+        ],
+        answer: 2,
+        explanation: "보편 윤리에 대한 존중을 바탕으로 각 사회의 특수 윤리를 맥락적으로 고려하며, 보편적 가치를 기준으로 특수 윤리를 성찰해야 합니다."
+      },
+      {
+        id: 9,
+        unit: "IV-01. 세계화의 양상과 문제",
+        stem: "세계화 시대의 빈부 격차 심화 및 지구촌 문제를 해결하기 위한 방안으로 옳지 않은 것은?",
+        options: [
+          "선진국과 국제기구는 개발 도상국에 공적 개발 원조(ODA)를 지원한다.",
+          "개발 도상국은 자국의 성장 동력을 발굴하여 자립 기반을 마련한다.",
+          "소비자는 개발 도상국 생산자에게 정당한 대가가 돌아가는 공정 무역 제품을 소비한다.",
+          "선진국은 기술 이전을 중단하고 개발 도상국에 대한 보호 무역 장벽을 높인다.",
+          "지구촌 문제에 대한 책임 의식을 지니고 공정 여행에 참여하는 등 세계시민 의식을 발휘한다."
+        ],
+        answer: 3,
+        explanation: "국가 간 빈부 격차 해소를 위해서는 선진국의 공적 개발 원조(ODA)와 기술 이전 등 개발 도상국의 경제적 자립 지원이 강화되어야 합니다."
+      },
+
+      // --- IV-02. 평화를 위한 국제 사회의 노력 (10~17) ---
+      {
+        id: 10,
+        unit: "IV-02. 평화를 위한 국제 사회의 노력",
+        stem: "다음 중 평화학자 갈퉁이 제시한 '문화적 폭력'의 사례로 가장 적절한 것은?",
+        options: [
+          "국가 간 영토 분쟁으로 발생한 전면전과 공습",
+          "시위대를 향한 치안군의 물리적 무력 진압",
+          "불공정한 법률 제정을 통한 특정 민족의 참정권 배제",
+          "개발 도상국 카카오 농장의 저임금 아동 노동 착취",
+          "영화와 언론이 강경 진압을 영웅화하고 저항 시위를 '테러'로 규정해 정당화하는 분위기"
+        ],
+        answer: 4,
+        explanation: "문화적 폭력은 종교, 예술, 언론, 언어 등의 영역이 직접적 폭력이나 구조적 폭력을 정당화하는 데 이용되는 폭력을 말합니다."
+      },
+      {
+        id: 11,
+        unit: "IV-02. 평화를 위한 국제 사회의 노력",
+        stem: "갈퉁이 구분한 '소극적 평화'와 '적극적 평화'에 대한 설명으로 옳은 것은?",
+        options: [
+          "소극적 평화만 달성되면 모든 사람이 진정한 평화를 누릴 수 있다.",
+          "적극적 평화는 직접적 폭력만 제거되고 구조적 폭력은 남아 있는 상태이다.",
+          "소극적 평화는 전쟁, 테러, 범죄와 같은 직접적·물리적 폭력이 없는 상태이다.",
+          "가난과 정치적 독재가 없는 상태는 소극적 평화에만 해당한다.",
+          "적극적 평화는 국제 사회의 협력 없이 개별 국가의 군비 증강만으로 달성된다."
+        ],
+        answer: 2,
+        explanation: "소극적 평화는 직접적·물리적 폭력이 없는 상태이며, 적극적 평화는 직접적 폭력뿐 아니라 구조적·문화적 폭력까지 모두 제거된 진정한 평화 상태입니다."
+      },
+      {
+        id: 12,
+        unit: "IV-02. 평화를 위한 국제 사회의 노력",
+        stem: "다음 글에 나타난 카슈미르 분쟁의 발생 원인으로 옳은 것만을 <보기>에서 모두 고른 것은?",
+        passage: "1947년 영국령 인도가 힌두교 중심의 인도와 이슬람교 중심의 파키스탄으로 분리·독립할 당시 귀속이 확정되지 않으면서 갈등이 시작되었다. 이후 인도는 세속 민주주의 정체성 수호와 중국 견제를 위해, 파키스탄은 이슬람 국가로서의 영토적 완결성과 주요 하천의 수자원 확보를 위해 영유권을 두고 대립하고 있다.\n\n<보기>\nㄱ. 영토    ㄴ. 무역    ㄷ. 문화    ㄹ. 종교    ㅁ. 자원",
+        options: [
+          "ㄱ, ㄴ, ㄷ",
+          "ㄱ, ㄷ, ㄹ",
+          "ㄱ, ㄹ, ㅁ",
+          "ㄴ, ㄹ, ㅁ",
+          "ㄷ, ㄹ, ㅁ"
+        ],
+        answer: 2,
+        explanation: "카슈미르 분쟁은 영유권 대립(영토), 힌두교와 이슬람교의 대립(종교), 주요 하천의 수자원 확보(자원)가 복합적으로 작용한 국제 분쟁입니다."
+      },
+      {
+        id: 13,
+        unit: "IV-02. 평화를 위한 국제 사회의 노력",
+        stem: "카슈미르 분쟁의 양상을 고려할 때, 갈등 해결을 위한 각 행위 주체의 바람직한 역할로 적절하지 않은 것은?",
+        options: [
+          "인도 정부는 시위대에 대한 강경 진압을 멈추고 자치권을 보장해야 한다.",
+          "파키스탄 정부는 무장단체에 대한 지원을 중단하고 평화적 대화에 나서야 한다.",
+          "국제 사회는 자국의 이해관계를 넘어 적극적인 외교적 중재에 나서야 한다.",
+          "카슈미르 내부 세력은 분열과 극단주의를 극복하고 대화의 장에 참여해야 한다.",
+          "중국은 국경 지역에 대한 군사적 영향력을 확대하여 분쟁에 무력으로 개입해야 한다."
+        ],
+        answer: 4,
+        explanation: "주변국이 군사적 영향력을 확대해 무력으로 개입하는 것은 분쟁을 격화시키므로 평화적 해결을 위한 바람직한 역할이 아닙니다."
+      },
+      {
+        id: 14,
+        unit: "IV-02. 평화를 위한 국제 사회의 노력",
+        stem: "국제 사회의 행위 주체에 대한 설명으로 옳은 것은?",
+        options: [
+          "세계시민은 독립적인 주권을 행사하는 국제 사회의 기본적인 행위 주체이다.",
+          "국가는 자국의 이익을 추구하는 과정에서 다른 국가와 경쟁하는 측면이 있다.",
+          "대표적인 국제기구로는 국경 없는 의사회, 그린피스, 국제 사면 위원회 등이 있다.",
+          "국제기구는 개인이나 민간단체를 중심으로 구성된 비영리 조직이다.",
+          "비정부 기구(NGO)는 주권을 가진 국가들로 결성되어 국제법적 규범을 제정한다."
+        ],
+        answer: 1,
+        explanation: "국제 사회의 기본 행위 주체는 주권을 가진 '국가'이며, 국경 없는 의사회·그린피스·국제 사면 위원회는 '비정부 기구(NGO)'에 해당합니다."
+      },
+      {
+        id: 15,
+        unit: "IV-02. 평화를 위한 국제 사회의 노력",
+        stem: "다음 설명에 해당하는 국제 사회의 행위 주체로 옳은 것은?",
+        passage: "• 개인이나 민간단체를 중심으로 구성된 조직이다.\n• 개별 국가의 이해관계와 상관없이 인권, 보건, 환경 등 인류 보편적 가치를 추구한다.\n• 사례: 국경 없는 의사회(MSF), 그린피스(Greenpeace)",
+        options: [
+          "주권 국가",
+          "다국적 기업",
+          "정부 간 국제기구",
+          "비정부 기구(NGO)",
+          "지방 자치 단체"
+        ],
+        answer: 3,
+        explanation: "개인이나 민간단체를 중심으로 구성되어 보편적 가치를 추구하는 조직은 비정부 기구(NGO)입니다."
+      },
+      {
+        id: 16,
+        unit: "IV-02. 평화를 위한 국제 사회의 노력",
+        stem: "국제 사회를 바라보는 관점과 그 사례를 바르게 연결한 것은?",
+        options: [
+          "현실주의적 관점 - 전염병 극복을 위한 세계 보건 기구(WHO)의 백신 협력",
+          "현실주의적 관점 - 튀르키예 강진 당시 오랜 갈등국 아르메니아의 구호 물품 지원",
+          "이상주의적 관점 - 자국의 이익을 최우선으로 추구하며 벌어지는 영토·자원 분쟁",
+          "이상주의적 관점 - 합리적 대화와 국제기구 중재를 통한 국가 간 평화적 협력",
+          "현실주의적 관점 - 기후변화 대응을 위한 선진국과 개발 도상국의 파리 협정 체결"
+        ],
+        answer: 3,
+        explanation: "현실주의적 관점은 자국 이익 추구에 따른 갈등과 경쟁을, 이상주의적 관점은 합리적 행동과 규범·협력을 통한 평화 유지를 강조합니다."
+      },
+      {
+        id: 17,
+        unit: "IV-02. 평화를 위한 국제 사회의 노력",
+        stem: "서아프리카 카카오 농장의 아동 노동 착취 사례를 평화의 관점에서 분석한 내용으로 가장 적절한 것은?",
+        options: [
+          "전쟁이 없으므로 적극적 평화가 완전히 실현된 상태이다.",
+          "빈곤과 불공정한 경제 구조로 인한 구조적 폭력이 존재한다.",
+          "직접적이고 물리적인 전쟁 상태이므로 소극적 평화만 달성되었다.",
+          "오직 자연재해로 인한 문제이므로 국제 사회의 개입이 불필요하다.",
+          "아동 노동이 금지되어 있으므로 간접적 폭력이 모두 제거되었다."
+        ],
+        answer: 1,
+        explanation: "전쟁 같은 물리적 폭력이 없더라도 빈곤, 경제적 착취 등 불공정한 사회 구조로 인한 '구조적 폭력'이 존재하면 진정한 평화(적극적 평화)가 아닙니다."
+      },
+
+      // --- IV-03. 남북 분단 및 동아시아 역사 갈등 (18~21) ---
+      {
+        id: 18,
+        unit: "IV-03. 남북 분단 및 동아시아 역사 갈등",
+        stem: "남북 분단의 역사적 흐름을 시기순으로 바르게 나열한 것은?",
+        passage: "ㄱ. 광복 및 미·소의 38도선 군정 실시\nㄴ. 모스크바 3국 외무장관 회의의 신탁 통치 결정\nㄷ. 6·25 전쟁 발발\nㄹ. 남한만의 5·10 총선거 실시 및 대한민국 정부 수립\nㅁ. 판문점 정전 협정 체결",
+        options: [
+          "ㄱ → ㄴ → ㄷ → ㄹ → ㅁ",
+          "ㄱ → ㄴ → ㄹ → ㄷ → ㅁ",
+          "ㄱ → ㄹ → ㄴ → ㄷ → ㅁ",
+          "ㄴ → ㄱ → ㄹ → ㄷ → ㅁ",
+          "ㄱ → ㄴ → ㄹ → ㅁ → ㄷ"
+        ],
+        answer: 1,
+        explanation: "광복(1945.8.) → 모스크바 3국 외무장관 회의(1945.12.) → 5·10 총선거(1948.5.) → 6·25 전쟁(1950.6.) → 정전 협정(1953.7.) 순서입니다."
+      },
+      {
+        id: 19,
+        unit: "IV-03. 남북 분단 및 동아시아 역사 갈등",
+        stem: "남북한이 발표한 주요 합의서와 그 핵심 내용을 바르게 연결한 것은?",
+        options: [
+          "7·4 남북 공동 성명(1972) - 비무장 지대(DMZ)의 실질적 평화 지대화 합의",
+          "남북 기본 합의서(1991) - 자주·평화·민족 대단결의 3대 통일 원칙 최초 합의",
+          "6·15 남북 공동 선언(2000) - 이산가족 문제의 조속한 해결 및 남북 교류 활성화",
+          "9·19 남북 군사 합의(2018) - 남북한 상호 체제 인정 및 불가침 최초 합의",
+          "모스크바 3국 외무장관 회의(1945) - 한반도 즉각 독립 및 남북 자유 총선거 합의"
+        ],
+        answer: 2,
+        explanation: "7·4 공동 성명(통일 3원칙), 남북 기본 합의서(상호 체제 인정·불가침), 6·15 공동 선언(이산가족 상봉·교류 활성화), 9·19 군사 합의(적대 행위 중지·DMZ 평화 지대화)입니다."
+      },
+      {
+        id: 20,
+        unit: "IV-03. 남북 분단 및 동아시아 역사 갈등",
+        stem: "동아시아의 역사 갈등 사례에 대한 설명으로 옳지 않은 것은?",
+        options: [
+          "일본은 1905년 「시마네현 고시 제40호」를 내세워 독도 영유권을 주장한다.",
+          "「세종실록지리지」, 「태정관 지령문」, 「대한 제국 칙령 제41호」는 독도가 우리 땅임을 입증한다.",
+          "일본은 역사 교과서에서 징용·징병 및 일본군 '위안부' 동원의 강제성을 축소·은폐한다.",
+          "중국은 고조선, 고구려, 발해의 역사를 자국 역사로 편입하려는 동북공정을 추진하였다.",
+          "일본 주요 정치인의 야스쿠니 신사 참배는 침략 역사를 반성하고 주변국과 화해하려는 노력이다."
+        ],
+        answer: 4,
+        explanation: "야스쿠니 신사에는 제2차 세계 대전 A급 전범이 합사되어 있어, 일본 정치인의 참배는 침략 전쟁을 반성하지 않는 행위로 주변국의 반발을 초래합니다."
+      },
+      {
+        id: 21,
+        unit: "IV-03. 남북 분단 및 동아시아 역사 갈등",
+        stem: "동아시아 역사 갈등을 해결하기 위한 정부 및 민간의 노력으로 옳은 것을 <보기>에서 모두 고른 것은?",
+        passage: "ㄱ. 한·중·일 학자와 교사 등이 참여한 3국 공동 역사 편찬 위원회의 공동 역사 교재 발간\nㄴ. 우리나라 정부의 '동북아 역사 재단' 설립을 통한 역사 왜곡 대응 연구 지원\nㄷ. 동아시아 청소년 역사 체험 캠프 등 미래 세대 간 문화·역사 교류 행사 개최\nㄹ. 2004년 한·중 외교부 간 동북공정을 학문적 연구 차원으로 한정하기로 한 합의",
+        options: [
+          "ㄱ, ㄴ",
+          "ㄷ, ㄹ",
+          "ㄱ, ㄴ, ㄷ",
+          "ㄴ, ㄷ, ㄹ",
+          "ㄱ, ㄴ, ㄷ, ㄹ"
+        ],
+        answer: 4,
+        explanation: "제시된 ㄱ, ㄴ, ㄷ, ㄹ 모두 동아시아 역사 갈등 극복과 공동의 역사 인식을 위해 추진된 정부 및 학계·시민 단체의 노력입니다."
+      },
+
+      // --- V-01. 세계의 인구와 인구 문제 (22~36) ---
+      {
+        id: 22,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "세계의 인구 성장에 대한 설명으로 옳은 것은?",
+        options: [
+          "인구는 출생·사망 같은 사회적 요인과 전출·전입 같은 자연적 요인에 따라 변화한다.",
+          "산업 혁명 이후 환경 오염으로 인해 평균 수명이 줄고 사망률이 급격히 높아졌다.",
+          "개발 도상국에서는 제1차 세계 대전 이전부터 인구가 폭발적으로 증가하여 현재 정체되었다.",
+          "선진국에서는 18세기 말~20세기 초 인구가 빠르게 증가했으나, 20세기 중반 이후 정체 또는 감소 추세이다.",
+          "오늘날 세계 인구의 약 60%는 유럽과 북아메리카 대륙에 집중 거주하고 있다."
+        ],
+        answer: 3,
+        explanation: "출생·사망은 자연적 요인, 전출·전입은 사회적 요인입니다. 세계 인구의 약 60%는 아시아에 거주하며, 선진국은 20세기 중반 이후 인구가 정체 또는 감소합니다."
+      },
+      {
+        id: 23,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "세계의 인구 분포에 영향을 미치는 요인에 대한 설명으로 옳지 않은 것은?",
+        options: [
+          "전통적으로는 기후, 지형, 식생 등 자연적 요인이 인구 분포에 큰 영향을 미쳤다.",
+          "자연적 조건이 유리한 북반구 중위도의 냉·온대 기후 지역에 인구가 밀집해 있다.",
+          "하천 주변의 넓은 평야와 해안 지역은 농업과 교통에 유리해 인구 밀도가 높다.",
+          "오늘날에는 산업, 교통, 문화, 교육 등 사회적·경제적 요인의 영향력이 커졌다.",
+          "오세아니아 대륙은 일찍부터 공업이 발달하여 세계에서 인구 밀도가 가장 높다."
+        ],
+        answer: 4,
+        explanation: "오세아니아는 세계 대륙 중 총인구가 가장 적고(약 0.6%) 인구 밀도가 매우 낮은 대륙입니다."
+      },
+      {
+        id: 24,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "인구 변천 모형의 1단계(고위 정체) ~ 5단계(감소)에 대한 설명으로 옳은 것은?",
+        options: [
+          "1단계(고위 정체)에서는 출생률이 가장 낮고 총인구가 가장 많다.",
+          "2단계(초기 팽창)에서는 사망률이 급격히 낮아지면서 인구가 자연 증가한다.",
+          "2단계(초기 팽창)보다 5단계(감소)의 사망률이 훨씬 더 높게 나타난다.",
+          "4단계(저위 정체)는 출생률과 사망률이 모두 높아 인구가 정체되는 단계이다.",
+          "5단계(감소)에서는 출생률이 사망률보다 높아 인구가 폭발적으로 증가한다."
+        ],
+        answer: 1,
+        explanation: "2단계(초기 팽창기)에는 경제 성장과 의료·위생 개선으로 사망률이 급감하면서 인구가 자연 증가하기 시작합니다. 5단계는 출생률이 사망률보다 낮아 인구가 자연 감소합니다."
+      },
+      {
+        id: 25,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "선진국형 인구 피라미드(방추형)와 개발 도상국형 인구 피라미드(피라미드형)를 비교한 설명으로 옳은 것은?",
+        options: [
+          "개발 도상국형은 선진국형보다 유소년층 인구 비율이 낮다.",
+          "선진국형은 개발 도상국형보다 노년층 인구 비율이 낮다.",
+          "선진국형은 개발 도상국형보다 중위 연령과 노령화 지수가 높다.",
+          "개발 도상국형은 저출생·고령화로 인한 노동력 부족 문제가 심각하다.",
+          "선진국형은 높은 합계 출산율로 인해 인구 과잉 및 식량 부족 문제가 나타난다."
+        ],
+        answer: 2,
+        explanation: "선진국형은 출생률이 낮고 평균 수명이 길어 유소년층 비율이 낮고 노년층 비율이 높으므로, 노령화 지수(노년층/유소년층×100)와 중위 연령이 높게 나타납니다."
+      },
+      {
+        id: 26,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "지역별 인구 구조의 특징을 바르게 설명한 것은?",
+        options: [
+          "1차 산업이 발달한 촌락 지역은 청장년층 비율이 높고 노년층 비율이 낮다.",
+          "2·3차 산업이 발달한 도시 지역은 일자리가 풍부해 청장년층 비율이 높다.",
+          "촌락 지역은 도시 지역보다 생산 연령 인구 비율과 중위 연령이 모두 낮다.",
+          "도시 지역은 촌락 지역보다 노년 부양비가 훨씬 높게 나타난다.",
+          "이촌향도 현상이 심화될수록 촌락의 유소년층 인구 비율이 급증한다."
+        ],
+        answer: 1,
+        explanation: "2·3차 산업이 발달한 도시 지역은 청장년층이 유입되어 청장년층 비율이 높고, 1차 산업 중심의 촌락 지역은 청장년층 유출로 노년층 비율이 높습니다."
+      },
+      {
+        id: 27,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "다음 설명에 해당하는 주요 인구 지표를 순서대로 바르게 연결한 것은?",
+        passage: "• (가): 청장년층 인구 100명에 대한 유소년층과 노년층을 합한 인구 비율\n• (나): 유소년층 인구 100명에 대한 노년층 인구 비율\n• (다): 생산 활동을 할 수 있는 15~64세에 해당하는 청장년층 인구",
+        options: [
+          "(가) 노령화 지수 - (나) 인구 부양비 - (다) 중위 연령",
+          "(가) 인구 부양비 - (나) 노령화 지수 - (다) 생산 연령 인구",
+          "(가) 인구 부양비 - (나) 중위 연령 - (다) 생산 연령 인구",
+          "(가) 생산 연령 인구 - (나) 노령화 지수 - (다) 인구 부양비",
+          "(가) 중위 연령 - (나) 인구 부양비 - (다) 노령화 지수"
+        ],
+        answer: 1,
+        explanation: "청장년층(생산 연령 인구, 15~64세) 100명 대비 부양 인구(유소년+노년) 비율은 '인구 부양비', 유소년층 100명 대비 노년층 비율은 '노령화 지수'입니다."
+      },
+      {
+        id: 28,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "인구이동의 요인 중 '흡인 요인'에 해당하는 것만을 <보기>에서 고른 것은?",
+        passage: "ㄱ. 풍부한 일자리와 높은 임금 수준\nㄴ. 정치적 억압과 내전·무력 분쟁\nㄷ. 우수한 교육·문화·의료 복지 시설\nㄹ. 빈곤, 실업 및 극심한 자연재해",
+        options: [
+          "ㄱ, ㄴ",
+          "ㄱ, ㄷ",
+          "ㄴ, ㄷ",
+          "ㄴ, ㄹ",
+          "ㄷ, ㄹ"
+        ],
+        answer: 1,
+        explanation: "흡인 요인은 다른 지역의 인구를 끌어당기는 긍정적 조건(풍부한 일자리, 높은 임금, 복지 시설, 쾌적한 환경)이며, ㄴ과 ㄹ은 인구를 밀어내는 '배출 요인'입니다."
+      },
+      {
+        id: 29,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "오늘날 대륙별 국제 인구이동의 특징으로 옳은 것은?",
+        options: [
+          "아시아와 아프리카는 경제 발전 수준이 높아 순유입 인구가 가장 많다.",
+          "유럽과 북아메리카, 오세아니아는 순유출 인구가 순유입 인구보다 많다.",
+          "중앙 및 남아메리카는 북아메리카로의 경제적 이주 등으로 인구 유출이 많다.",
+          "국제 인구이동은 정치적 요인으로만 발생하며 경제적 요인의 영향은 미미하다.",
+          "기후변화로 인한 해수면 상승과 자연재해는 인구이동과 전혀 관련이 없다."
+        ],
+        answer: 2,
+        explanation: "경제 발전 수준이 비교적 낮은 아프리카, 아시아, 중앙 및 남아메리카는 인구 유출이 많고, 유럽, 북아메리카, 오세아니아는 인구 유입이 많습니다."
+      },
+      {
+        id: 30,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "국제적인 인구이동이 유입국과 유출국에 미치는 영향에 대한 설명으로 옳지 않은 것은?",
+        options: [
+          "유입국은 부족한 노동력을 확보하여 경제가 활성화된다.",
+          "유입국은 다양한 문화가 유입되면서 문화 다양성이 증대된다.",
+          "유출국은 해외 이주 노동자들의 본국 송금으로 국가 자본이 확충된다.",
+          "유출국은 청장년층 등 핵심 노동력이 유출되어 경제 성장 동력이 약화된다.",
+          "유입국은 기존 주민과 이주민 간의 경제적·문화적 갈등이 완전히 사라진다."
+        ],
+        answer: 4,
+        explanation: "인구 유입국에서는 노동력 확보와 문화 다양성 증대라는 긍정적 효과와 함께, 기존 주민과 이주민 간 일자리 경쟁 및 문화적 갈등이라는 부정적 영향도 나타납니다."
+      },
+      {
+        id: 31,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "선진국에서 나타나는 저출생·고령화 현상의 원인과 영향으로 적절하지 않은 것은?",
+        options: [
+          "결혼과 자녀에 대한 가치관 변화로 출생률이 감소하였다.",
+          "의학 기술 발달과 생활 수준 향상으로 평균 수명이 증가하였다.",
+          "생산 연령 인구 감소로 노동 생산성이 떨어지고 경제 성장이 둔화된다.",
+          "청장년층의 노년 부양 부담이 커지면서 세대 간 갈등이 발생할 수 있다.",
+          "전체 인구 중 유소년층 비율이 급증하여 초등학교 신설 수요가 폭발한다."
+        ],
+        answer: 4,
+        explanation: "저출생·고령화가 진행되면 유소년층 비율은 감소하고 65세 이상 노년층 비율이 높아집니다."
+      },
+      {
+        id: 32,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "개발 도상국의 인구 문제 양상과 그 영향으로 옳은 것을 <보기>에서 모두 고른 것은?",
+        passage: "ㄱ. 사망률은 낮아진 반면 출생률은 여전히 높아 인구가 급격히 증가한다.\nㄴ. 인구 증가 속도가 경제 성장 속도를 앞질러 일자리 부족 문제가 발생한다.\nㄷ. 도시로 인구가 집중되면서 주택 부족, 교통 혼잡, 환경 오염 등 도시 문제가 나타난다.\nㄹ. 인구 증가 속도가 식량 생산 속도보다 빨라 기아와 빈곤 문제가 심화된다.",
+        options: [
+          "ㄱ, ㄴ",
+          "ㄷ, ㄹ",
+          "ㄱ, ㄴ, ㄷ",
+          "ㄴ, ㄷ, ㄹ",
+          "ㄱ, ㄴ, ㄷ, ㄹ"
+        ],
+        answer: 4,
+        explanation: "개발 도상국은 급격한 인구 과잉으로 인해 일자리·주택 부족, 도시 문제, 식량 부족에 따른 기아와 빈곤 문제를 겪습니다."
+      },
+      {
+        id: 33,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "인구 문제를 해결하기 위한 국가별 정책적 노력으로 옳은 것은?",
+        options: [
+          "선진국에서는 인구 과잉을 막기 위해 강력한 산아 제한 정책을 실시하고 있다.",
+          "선진국에서는 고령화에 대비하여 연금 제도를 운영하고 정년을 연장하고 있다.",
+          "개발 도상국에서는 저출생 해소를 위해 출산 장려금과 육아 휴직을 확대하고 있다.",
+          "개발 도상국에서는 노년층 부양 부담을 줄이기 위해 실버산업을 최우선 육성한다.",
+          "선진국에서는 대도시 인구 집중을 막기 위해 촌락의 농업 보조금을 전면 폐지한다."
+        ],
+        answer: 1,
+        explanation: "선진국은 출산 장려 정책(육아 휴직, 출산 장려금)과 고령화 대비 정책(연금 제도, 정년 연장)을, 개발 도상국은 산아 제한(출산 억제)·식량 증산·중소도시 육성 정책을 실시합니다."
+      },
+      {
+        id: 34,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "다음 용어에 대한 설명으로 옳은 것은?",
+        passage: "현세대가 미래 세대에 대한 배려와 의무를 부담하도록 하는 것으로, 세대 간의 형평성을 고려하여 자원과 복지·환경 부담을 공정하게 나누는 원칙",
+        options: [
+          "공간적 분업",
+          "세대 간 정의",
+          "지리적 표시제",
+          "자원 민족주의",
+          "문화 획일화"
+        ],
+        answer: 1,
+        explanation: "현세대와 미래 세대 간의 형평성과 배려를 강조하는 개념은 '세대 간 정의'입니다."
+      },
+      {
+        id: 35,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "저출생·고령화 문제를 해결하기 위한 개인적·사회적 차원의 노력으로 가장 적절한 것은?",
+        options: [
+          "육아와 가사 노동은 여성의 전담 역할이라는 고정관념을 강화한다.",
+          "결혼과 자녀에 대한 부정적 인식을 확산하여 비혼 문화를 장려한다.",
+          "양성평등 문화를 확산하고 일과 가정이 양립할 수 있는 가족 친화적 가치관을 형성한다.",
+          "노년층을 사회적 생산에서 완전히 배제하여 세대 간 단절을 유도한다.",
+          "미래 세대의 조세 부담을 늘려서라도 현세대의 단기 복지 지출만 극대화한다."
+        ],
+        answer: 2,
+        explanation: "저출생·고령화 극복을 위해서는 양성평등 문화 정착, 가족 친화적 가치관 형성, 노년층에 대한 인식 개선과 세대 간 정의 실현이 필요합니다."
+      },
+      {
+        id: 36,
+        unit: "V-01. 세계의 인구와 인구 문제",
+        stem: "개발 도상국의 대도시 인구 과밀 문제를 완화하기 위한 정책적 방안으로 가장 적절한 것은?",
+        options: [
+          "대도시에만 모든 공공기관과 공장을 집중 배치한다.",
+          "촌락의 정주 환경을 개선하고 거점 중소도시를 육성한다.",
+          "식량 증산을 중단하고 1차 산업 종사자를 강제로 도시로 이주시킨다.",
+          "출산 장려금을 대폭 인상하여 인구의 자연 증가율을 더욱 높인다.",
+          "도시 내 무허가 주택 건설을 장려하여 인구 유입을 촉진한다."
+        ],
+        answer: 1,
+        explanation: "개발 도상국은 촌락의 생활 환경 개선과 중소도시 육성 정책을 통해 대도시로의 급격한 인구 집중과 도시 문제를 완화하고자 노력합니다."
+      },
+
+      // --- V-02. 세계의 에너지 자원과 지속가능한 발전 (37~50) ---
+      {
+        id: 37,
+        unit: "V-02. 에너지 자원과 지속가능한 발전",
+        stem: "자원의 의미와 특성에 대한 설명으로 옳은 것은?",
+        options: [
+          "지구상의 모든 자원은 매장량이 한정되어 있어 언젠가는 반드시 고갈된다.",
+          "자원은 지구상에 고르게 분포하므로 생산지와 소비지가 대체로 일치한다.",
+          "자원의 가치는 고정되어 있지 않고 과학기술의 발달이나 경제·문화적 조건에 따라 변한다.",
+          "자연 상태의 물질이라면 인간의 기술적·경제적 이용 가능 여부와 관계없이 모두 자원이다.",
+          "과거에 유용했던 자원은 시대가 변해도 항상 동일한 경제적 가치를 유지한다."
+        ],
+        answer: 2,
+        explanation: "태양광·풍력 같은 재생 자원은 고갈되지 않으며, 자원은 기술적·경제적으로 이용 가능해야 합니다. 자원의 가치가 시대·기술에 따라 변하는 특성을 '가변성'이라고 합니다."
+      },
+      {
+        id: 38,
+        unit: "V-02. 에너지 자원과 지속가능한 발전",
+        stem: "자원의 특성 중 '편재성'으로 인해 나타나는 현상으로 가장 적절한 것은?",
+        options: [
+          "과학기술의 발달로 셰일가스의 경제적 가치가 새롭게 높아졌다.",
+          "자원 보유국이 자원을 무기화하면서 자원 민족주의와 국가 간 분쟁이 발생한다.",
+          "과거 연료로 쓰이던 석탄의 수요가 줄고 석유의 소비 비중이 커졌다.",
+          "이슬람 문화권에서는 돼지고기가 식량 자원으로 이용되지 않는다.",
+          "태양광과 풍력 에너지는 고갈될 염려 없이 지속적으로 이용할 수 있다."
+        ],
+        answer: 1,
+        explanation: "편재성은 자원이 특정 지역에 편중되어 분포하는 특성으로, 이로 인해 생산지와 소비지가 불일치하고 자원 확보를 둘러싼 국가 간 갈등 및 자원 민족주의가 발생합니다."
+      },
+      {
+        id: 39,
+        unit: "V-02. 에너지 자원과 지속가능한 발전",
+        stem: "세계 1차 에너지원별 소비 비중을 높은 순서대로 바르게 나열한 것은?",
+        options: [
+          "석탄 > 석유 > 천연가스",
+          "석유 > 천연가스 > 석탄",
+          "석유 > 석탄 > 천연가스",
+          "천연가스 > 석유 > 석탄",
+          "신·재생 에너지 > 석유 > 석탄"
+        ],
+        answer: 2,
+        explanation: "세계 에너지 소비 비중은 석유 > 석탄 > 천연가스 순으로 높으며, 이들 화석 에너지가 전체 에너지 소비의 약 86%를 차지합니다."
+      },
+      {
+        id: 40,
+        unit: "V-02. 에너지 자원과 지속가능한 발전",
+        stem: "주요 화석 에너지 자원인 석탄, 석유, 천연가스의 특징을 바르게 연결한 것은?",
+        options: [
+          "석탄 - 주로 배사 구조에 매장되어 있으며 국제 이동량이 가장 많다.",
+          "석유 - 주로 고생대 지층에 넓게 분포하며 제철 공업에 주로 쓰인다.",
+          "천연가스 - 냉동 액화 기술의 발달과 수송관 건설로 국제 이동량이 증가하였다.",
+          "석탄 - 화석 에너지 중 가장 늦게 상용화되었으며 오염 물질 배출이 가장 적다.",
+          "석유 - 신·재생 에너지에 해당하며 연소 시 온실가스를 전혀 배출하지 않는다."
+        ],
+        answer: 2,
+        explanation: "석탄은 고생대 지층·국제 이동량 최소, 석유는 배사 구조(페르시아만 집중)·국제 이동량 최대, 천연가스는 냉동 액화 기술 발달로 국제 이동량이 증가한 자원입니다."
+      },
+      {
+        id: 41,
+        unit: "V-02. 에너지 자원과 지속가능한 발전",
+        stem: "세계 에너지 소비 비중이 가장 높고, 페르시아만 연안에 집중 매장되어 있으며, 편재성이 커서 국제 이동량이 가장 많은 화석 에너지 자원에 대한 설명으로 옳은 것은?",
+        options: [
+          "주로 고생대 지층에 매장되어 있으며 국제 이동량이 가장 적다.",
+          "주로 배사 구조에 매장되어 있으며 수송용 및 화학 공업 원료로 이용된다.",
+          "냉동 액화 기술의 발달과 대형 수송관 건설로 국제 이동량이 증가하였다.",
+          "화석 에너지 중 가장 먼저 상용화되었으며 제철 공업의 연료로 주로 쓰인다.",
+          "연소 시 오염 물질과 온실가스를 전혀 배출하지 않는 청정 재생 에너지이다."
+        ],
+        answer: 1,
+        explanation: "제시된 설명은 '석유'에 해당합니다. 석유는 배사 구조에 매장되어 수송용 연료 및 석유 화학 공업의 원료로 널리 이용됩니다."
+      },
+      {
+        id: 42,
+        unit: "V-02. 에너지 자원과 지속가능한 발전",
+        stem: "화석 에너지 중심의 소비 구조로 인해 발생하는 문제점으로 옳지 않은 것은?",
+        options: [
+          "연소 과정에서 대기 오염 물질이 배출되어 대기가 오염된다.",
+          "온실가스 배출량이 증가하여 지구 온난화와 기후변화가 가속화된다.",
+          "자원의 편재성으로 인해 생산지와 소비지 간 자원 갈등이 발생한다.",
+          "자원 민족주의가 확산하면서 자원 수입국의 경제적 어려움이 커진다.",
+          "신·재생 에너지 소비의 급격한 확대로 인해 화석 자원 고갈 우려가 커지고 있다."
+        ],
+        answer: 4,
+        explanation: "자원 부족과 고갈 우려는 '화석 에너지 중심의 과도한 소비 구조' 때문에 발생하는 문제이며, 신·재생 에너지 확대는 이를 해결하기 위한 대안입니다."
+      },
+      {
+        id: 43,
+        unit: "V-02. 에너지 자원과 지속가능한 발전",
+        stem: "자기 나라에 필요한 자원을 안정적이고 지속적으로 확보하기 위하여 자원 보유국을 상대로 다양한 외교적 활동을 벌이는 일은?",
+        options: [
+          "공적 개발 원조",
+          "자원 외교",
+          "탄소 국경 조정",
+          "공간적 분업",
+          "지리적 표시제"
+        ],
+        answer: 1,
+        explanation: "자원의 해외 의존도가 높은 국가들이 안정적인 자원 확보를 위해 자원 보유국과 협력·협상하는 활동을 '자원 외교'라고 합니다."
+      },
+      {
+        id: 44,
+        unit: "V-02. 에너지 자원과 지속가능한 발전",
+        stem: "오늘날 지구촌 기후변화의 원인과 피해에 대한 설명으로 옳은 것을 <보기>에서 모두 고른 것은?",
+        passage: "ㄱ. 오늘날의 기후변화는 화석 에너지 사용 증가에 따른 온실가스 배출 등 인위적 원인의 영향이 크다.\nㄴ. 도시화와 무분별한 토지 개발에 따른 토지 이용도 변화도 기후변화의 인위적 원인에 해당한다.\nㄷ. 빙하와 만년설이 녹아 해수면이 상승하면서 해안 저지대 침수 피해가 증가하고 있다.\nㄹ. 태풍, 폭우, 가뭄, 폭설 등 기상 이변이 늘어나고 농작물 재배 환경 등 생태계가 변화하고 있다.",
+        options: [
+          "ㄱ, ㄴ",
+          "ㄷ, ㄹ",
+          "ㄱ, ㄴ, ㄷ",
+          "ㄴ, ㄷ, ㄹ",
+          "ㄱ, ㄴ, ㄷ, ㄹ"
+        ],
+        answer: 4,
+        explanation: "ㄱ, ㄴ, ㄷ, ㄹ 모두 오늘날 기후변화의 인위적 원인과 그로 인한 해수면 상승·기상 이변·생태계 변화 피해를 정확히 설명하고 있습니다."
+      },
+      {
+        id: 45,
+        unit: "V-02. 에너지 자원과 지속가능한 발전",
+        stem: "기후변화 해결을 위해 2015년에 채택되었으며, 선진국과 개발 도상국이 모두 온실가스 감축 의무에 동참하도록 규정한 국제 협약은?",
+        options: [
+          "교토의정서",
+          "파리 협정",
+          "모스크바 3국 합의",
+          "7·4 공동 성명",
+          "시마네현 고시"
+        ],
+        answer: 1,
+        explanation: "1997년 교토의정서는 선진국에만 감축 의무를 부여했으나, 2015년 채택된 '파리 협정'은 선진국과 개발 도상국 모두 온실가스 감축에 동참하도록 규정했습니다."
+      },
+      {
+        id: 46,
+        unit: "V-02. 에너지 자원과 지속가능한 발전",
+        stem: "기후변화 해결을 위한 국제 사회의 노력과 그 내용을 바르게 연결한 것을 <보기>에서 모두 고른 것은?",
+        passage: "ㄱ. 교토의정서: 온실가스 배출권 거래제를 도입하여 국가 간 배출 할당량을 사고팔도록 허용하였다.\nㄴ. 파리 협정: 선진국과 개발 도상국이 모두 온실가스 감축 의무에 동참하도록 규정하였다.\nㄷ. 탄소 국경 조정 제도(CBAM): 유럽 연합(EU)이 역외 수입품 생산 과정의 탄소 배출량을 추정해 관세를 부과하는 정책이다.",
+        options: [
+          "ㄱ",
+          "ㄴ",
+          "ㄱ, ㄷ",
+          "ㄴ, ㄷ",
+          "ㄱ, ㄴ, ㄷ"
+        ],
+        answer: 4,
+        explanation: "교토의정서(온실가스 배출권 거래제), 파리 협정(모든 국가 감축 동참), 유럽 연합의 탄소 국경 조정 제도(CBAM) 모두 기후변화 대응을 위한 핵심 제도입니다."
+      },
+      {
+        id: 47,
+        unit: "V-02. 에너지 자원과 지속가능한 발전",
+        stem: "미래 세대가 사용할 자원을 낭비하거나 환경을 훼손하지 않으면서 현재 세대의 필요를 충족하는 '지속가능한 발전'을 실현하기 위한 개인적·경제적 차원의 실천으로 가장 적절한 것은?",
+        options: [
+          "화석 에너지 중심의 중화학 공업을 집중 육성한다.",
+          "단기적 이윤 극대화를 위해 무분별한 토지 개발을 추진한다.",
+          "장거리 항공 운송을 거친 수입 농산물을 우선적으로 소비한다.",
+          "공정 무역 제품 이용, 로컬 푸드 구매 등 윤리적 소비를 실천한다.",
+          "온실가스 배출 할당량을 늘리기 위해 국가 간 무역 장벽을 강화한다."
+        ],
+        answer: 3,
+        explanation: "지속가능한 발전을 위한 개인적·경제적 차원의 노력으로는 공정 무역 제품 이용, 로컬 푸드 구매, 친환경 인증 제품 소비 등 '윤리적 소비' 실천이 있습니다."
+      },
+      {
+        id: 48,
+        unit: "V-02. 에너지 자원과 지속가능한 발전",
+        stem: "지속가능한 발전의 3대 핵심 축이 균형을 이루는 영역으로 옳게 짝지어진 것은?",
+        options: [
+          "경제 발전 - 사회 안정과 통합 - 환경 보전",
+          "군비 확장 - 자원 독점 - 문화 획일화",
+          "경제 성장 - 인구 과잉 - 보호 무역",
+          "도시 개발 - 화석 에너지 확대 - 개발 독재",
+          "특수 윤리 강화 - 무역 장벽 - 소비 극대화"
+        ],
+        answer: 0,
+        explanation: "지속가능한 발전은 '경제 발전', '사회 안정과 통합', '환경 보전'이라는 세 가지 요소가 조화와 균형을 이루는 발전을 의미합니다."
+      },
+      {
+        id: 49,
+        unit: "V-02. 에너지 자원과 지속가능한 발전",
+        stem: "장거리 운송을 거치지 않아 온실가스 배출과 환경 오염이 적게 발생하는 지역 농산물을 구매하여 소비하는 활동과 관련된 개념은?",
+        options: [
+          "로컬 푸드(Local Food)",
+          "공간적 분업",
+          "자원 민족주의",
+          "문화 소멸",
+          "배출 요인"
+        ],
+        answer: 0,
+        explanation: "로컬 푸드는 생산지와 소비지 사이의 이동 거리(푸드 마일리지)를 줄여 탄소 배출을 감축하고 지역 경제를 살리는 지속가능한 소비 실천입니다."
+      },
+      {
+        id: 50,
+        unit: "V-02. 에너지 자원과 지속가능한 발전",
+        stem: "지속가능한 발전을 위한 국제적·제도적 방안으로 옳은 것을 <보기>에서 모두 고른 것은?",
+        passage: "ㄱ. 리우 선언 및 의제 21 등 국제 환경 협약 체결\nㄴ. 지속가능한 발전과 관련된 국내 법률과 정책 마련\nㄷ. 사회 취약 계층 지원 제도 실시를 통한 사회 통합\nㄹ. 지속가능한 발전에 대한 학교·사회 교육과 홍보 확대",
+        options: [
+          "ㄱ, ㄴ",
+          "ㄷ, ㄹ",
+          "ㄱ, ㄴ, ㄷ",
+          "ㄴ, ㄷ, ㄹ",
+          "ㄱ, ㄴ, ㄷ, ㄹ"
+        ],
+        answer: 4,
+        explanation: "리우 선언·의제 21 체결, 관련 법·제도 정비, 사회 취약 계층 지원, 교육·홍보 확대는 모두 지속가능한 발전을 위한 제도적 방안입니다."
+      }
+    ];
+
+    // =========================================================================
+    // [애플리케이션 상태 관리]
+    // =========================================================================
+    const LOCAL_RANK_KEY = "tongsa2_local_rankings_v2";
+    const QUIZ_SIZE = 15;
+
+    let state = {
+      nickname: "",
+      isRetryMode: false,
+      questions: [],
+      userAnswers: [],
+      currentIndex: 0,
+      startTime: null,
+      elapsedSeconds: 0,
+      timerInterval: null,
+      lastWrongQuestions: []
+    };
+
+    // 초기화
+    window.addEventListener("DOMContentLoaded", () => {
+      updateSyncBadge();
+      const savedNick = localStorage.getItem("tongsa2_last_nickname");
+      if (savedNick) {
+        document.getElementById("inputNickname").value = savedNick;
+      }
+    });
+
+    function updateSyncBadge() {
+      const badge = document.getElementById("syncStatusBadge");
+      if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith("https://")) {
+        badge.textContent = "실시간 랭킹 연동됨";
+      } else {
+        badge.textContent = "로컬 모드";
+      }
+    }
+
+    // 화면 전환
+    function showView(viewName) {
+      ["welcome", "quiz", "result", "ranking"].forEach(name => {
+        document.getElementById(`view-${name}`).classList.add("hidden");
+      });
+      document.getElementById(`view-${viewName}`).classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // 배열 무작위 셔플 (Fisher-Yates)
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // 시간 포맷 (MM:SS)
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    // 새 15문항 퀴즈 시작
+    function startNewQuiz() {
+      const nickInput = document.getElementById("inputNickname").value.trim();
+      const nickname = nickInput || state.nickname || "익명탐구자";
+      state.nickname = nickname;
+      localStorage.setItem("tongsa2_last_nickname", nickname);
+
+      const selectedQuestions = shuffleArray(QUESTION_BANK).slice(0, QUIZ_SIZE);
+      initQuizSession(selectedQuestions, false);
+    }
+
+    // 틀린 문제만 다시 풀기
+    function startWrongRetry() {
+      if (!state.lastWrongQuestions || state.lastWrongQuestions.length === 0) return;
+      const retryQuestions = shuffleArray(state.lastWrongQuestions);
+      initQuizSession(retryQuestions, true);
+    }
+
+    // 퀴즈 세션 초기화
+    function initQuizSession(questions, isRetry) {
+      clearInterval(state.timerInterval);
+      state.isRetryMode = isRetry;
+      state.questions = questions;
+      state.userAnswers = new Array(questions.length).fill(null);
+      state.currentIndex = 0;
+      state.startTime = Date.now();
+      state.elapsedSeconds = 0;
+
+      const pill = document.getElementById("quizModePill");
+      if (isRetry) {
+        pill.textContent = `오답 집중 복습 (${questions.length}문항)`;
+        pill.classList.add("retry");
+      } else {
+        pill.textContent = `실전 세트 (무작위 ${questions.length}문항)`;
+        pill.classList.remove("retry");
+      }
+
+      document.getElementById("playerLabel").textContent = `닉네임: ${state.nickname}`;
+      document.getElementById("timerLabel").textContent = "경과 시간: 00:00";
+
+      state.timerInterval = setInterval(() => {
+        state.elapsedSeconds = Math.floor((Date.now() - state.startTime) / 1000);
+        document.getElementById("timerLabel").textContent = `경과 시간: ${formatTime(state.elapsedSeconds)}`;
+      }, 1000);
+
+      renderNavDots();
+      renderQuestion();
+      showView("quiz");
+    }
+
+    // 상단 문항 번호 도트 렌더링
+    function renderNavDots() {
+      const container = document.getElementById("qNavDots");
+      container.innerHTML = "";
+      state.questions.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "q-dot";
+        if (state.userAnswers[idx] !== null) btn.classList.add("answered");
+        if (idx === state.currentIndex) btn.classList.add("active");
+        btn.textContent = idx + 1;
+        btn.onclick = () => {
+          state.currentIndex = idx;
+          renderNavDots();
+          renderQuestion();
+        };
+        container.appendChild(btn);
+      });
+
+      const answeredCount = state.userAnswers.filter(a => a !== null).length;
+      const pct = Math.round((answeredCount / state.questions.length) * 100);
+      document.getElementById("progressFill").style.width = `${pct}%`;
+    }
+
+    // 현재 문항 렌더링
+    function renderQuestion() {
+      const q = state.questions[state.currentIndex];
+      const total = state.questions.length;
+
+      document.getElementById("qNumber").textContent = `문제 ${state.currentIndex + 1} / ${total}`;
+      document.getElementById("qUnitTag").textContent = q.unit;
+      document.getElementById("qStem").textContent = q.stem;
+
+      const passageEl = document.getElementById("qPassage");
+      if (q.passage) {
+        passageEl.textContent = q.passage;
+        passageEl.classList.remove("hidden");
+      } else {
+        passageEl.classList.add("hidden");
+      }
+
+      const optionsList = document.getElementById("optionsList");
+      optionsList.innerHTML = "";
+      const circleNums = ["①", "②", "③", "④", "⑤"];
+
+      q.options.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        if (state.userAnswers[state.currentIndex] === optIdx) {
+          btn.classList.add("selected");
+        }
+        btn.innerHTML = `
+          <span class="option-num">${circleNums[optIdx]}</span>
+          <span>${optText}</span>
+        `;
+        btn.onclick = () => selectOption(optIdx);
+        optionsList.appendChild(btn);
+      });
+
+      document.getElementById("btnPrev").disabled = state.currentIndex === 0;
+      document.getElementById("btnNext").disabled = state.currentIndex === total - 1;
+    }
+
+    // 선지 선택
+    function selectOption(optIdx) {
+      state.userAnswers[state.currentIndex] = optIdx;
+      renderNavDots();
+      renderQuestion();
+    }
+
+    // 이전/다음 문제 이동
+    function moveQuestion(delta) {
+      const nextIdx = state.currentIndex + delta;
+      if (nextIdx >= 0 && nextIdx < state.questions.length) {
+        state.currentIndex = nextIdx;
+        renderNavDots();
+        renderQuestion();
+      }
+    }
+
+    // 제출 및 채점
+    async function submitQuiz() {
+      const unanswered = state.userAnswers.filter(a => a === null).length;
+      if (unanswered > 0) {
+        const proceed = confirm(`아직 풀지 않은 문제가 ${unanswered}문항 있습니다. 이대로 제출하고 채점할까요?`);
+        if (!proceed) return;
+      }
+
+      clearInterval(state.timerInterval);
+      state.elapsedSeconds = Math.max(1, Math.floor((Date.now() - state.startTime) / 1000));
+
+      let correctCount = 0;
+      const wrongList = [];
+
+      state.questions.forEach((q, idx) => {
+        if (state.userAnswers[idx] === q.answer) {
+          correctCount++;
+        } else {
+          wrongList.push(q);
+        }
+      });
+
+      state.lastWrongQuestions = wrongList;
+      const total = state.questions.length;
+      const score = Math.round((correctCount / total) * 100);
+
+      // 결과 배너 업데이트
+      document.getElementById("resultTitle").textContent = state.isRetryMode
+        ? `${state.nickname}님의 오답 복습 결과`
+        : `${state.nickname}님의 실전 세트 채점 결과`;
+
+      document.getElementById("resultSubtitle").textContent = wrongList.length === 0
+        ? "완벽합니다! 출제된 모든 문항을 정확히 맞히셨습니다."
+        : `총 ${total}문항 중 ${correctCount}문항 정답, ${wrongList.length}문항 오답입니다. 아래 해설을 확인해 보세요.`;
+
+      document.getElementById("statScore").textContent = `${score}점`;
+      document.getElementById("statCorrect").textContent = `${correctCount} / ${total}`;
+      document.getElementById("statTime").textContent = formatTime(state.elapsedSeconds);
+
+      // 틀린 문제만 다시 풀기 버튼 설정
+      const retryBtn = document.getElementById("btnRetryWrong");
+      if (wrongList.length > 0) {
+        retryBtn.classList.remove("hidden");
+        retryBtn.textContent = `틀린 문제만 다시 풀기 (${wrongList.length}문항)`;
+      } else {
+        retryBtn.classList.add("hidden");
+      }
+
+      // 정규 15문항 세트일 때만 랭킹 기록 저장
+      if (!state.isRetryMode) {
+        await saveScoreRecord({
+          nickname: state.nickname,
+          score: score,
+          correct: correctCount,
+          durationSec: state.elapsedSeconds,
+          timestamp: new Date().toISOString()
+        });
+      }
+
+      // 전체 탭 활성화 후 해설 렌더링
+      document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
+      document.querySelector('.filter-tab[data-filter="all"]').classList.add("active");
+      renderReviewList("all");
+      showView("result");
+    }
+
+    // 해설 목록 렌더링
+    function renderReviewList(filterType) {
+      const container = document.getElementById("reviewList");
+      container.innerHTML = "";
+      const circleNums = ["①", "②", "③", "④", "⑤"];
+
+      let renderedCount = 0;
+
+      state.questions.forEach((q, idx) => {
+        const userAns = state.userAnswers[idx];
+        const isCorrect = userAns === q.answer;
+
+        if (filterType === "wrong" && isCorrect) return;
+        if (filterType === "correct" && !isCorrect) return;
+
+        renderedCount++;
+        const item = document.createElement("div");
+        item.className = `review-item ${isCorrect ? "is-correct" : "is-wrong"}`;
+
+        const optionsHtml = q.options.map((opt, optIdx) => {
+          let cls = "";
+          let tag = "";
+          if (optIdx === q.answer) {
+            cls = "ans-correct";
+            tag = " [정답]";
+          } else if (optIdx === userAns && !isCorrect) {
+            cls = "ans-wrong";
+            tag = " [내 선택]";
+          }
+          return `<li class="${cls}">${circleNums[optIdx]} ${opt}${tag}</li>`;
+        }).join("");
+
+        item.innerHTML = `
+          <span class="review-badge ${isCorrect ? "correct" : "wrong"}">
+            ${idx + 1}번 문항 · ${isCorrect ? "정답" : (userAns === null ? "미응답 (오답)" : "오답")}
+          </span>
+          <div class="review-stem">${q.stem}</div>
+          ${q.passage ? `<div class="q-passage" style="margin-bottom: 12px;">${q.passage}</div>` : ""}
+          <ul class="review-options">${optionsHtml}</ul>
+          <div class="explanation-box">
+            <strong>해설:</strong> ${q.explanation}
+          </div>
+        `;
+        container.appendChild(item);
+      });
+
+      if (renderedCount === 0) {
+        container.innerHTML = `<div class="empty-state">해당 조건에 맞는 문항이 없습니다.</div>`;
+      }
+    }
+
+    function filterReview(filterType, tabEl) {
+      document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
+      tabEl.classList.add("active");
+      renderReviewList(filterType);
+    }
+
+    // =========================================================================
+    // [랭킹 저장 및 불러오기 (Google Apps Script CORS 최적화)]
+    // =========================================================================
+    async function saveScoreRecord(record) {
+      // 로컬 백업 저장
+      const localList = JSON.parse(localStorage.getItem(LOCAL_RANK_KEY) || "[]");
+      localList.push(record);
+      localStorage.setItem(LOCAL_RANK_KEY, JSON.stringify(localList));
+
+      // Google 스프레드시트 전송 (CORS Preflight 우회를 위해 text/plain 사용)
+      if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith("https://")) {
+        try {
+          await fetch(GOOGLE_SCRIPT_URL.trim(), {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify(record)
+          });
+        } catch (err) {
+          console.warn("스프레드시트 전송 오류:", err);
+        }
+      }
+    }
+
+    async function fetchRankings() {
+      if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith("https://")) {
+        try {
+          const res = await fetch(GOOGLE_SCRIPT_URL.trim(), { cache: "no-store" });
+          if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data)) return data;
+          }
+        } catch (err) {
+          console.warn("스프레드시트 조회 실패, 로컬 데이터로 전환:", err);
+        }
+      }
+      return JSON.parse(localStorage.getItem(LOCAL_RANK_KEY) || "[]");
+    }
+
+    async function openRanking() {
+      showView("ranking");
+      await refreshRanking();
+    }
+
+    async function refreshRanking() {
+      const container = document.getElementById("rankingContainer");
+      container.innerHTML = `<div class="empty-state">랭킹 데이터를 불러오는 중입니다...</div>`;
+
+      const rawList = await fetchRankings();
+      if (!rawList || rawList.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            아직 등록된 기록이 없습니다.<br />
+            첫 번째로 15문제 실전 세트를 완료하고 랭킹 1위에 도전해 보세요!
+          </div>
+        `;
+        return;
+      }
+
+      // 닉네임별 최고 기록만 집계 (점수 높은 순 -> 소요 시간 짧은 순)
+      const bestByUser = new Map();
+      rawList.forEach(item => {
+        if (!item.nickname) return;
+        const key = String(item.nickname).trim();
+        const prev = bestByUser.get(key);
+        if (
+          !prev ||
+          item.score > prev.score ||
+          (item.score === prev.score && item.durationSec < prev.durationSec)
+        ) {
+          bestByUser.set(key, {
+            nickname: key,
+            score: Number(item.score) || 0,
+            correct: Number(item.correct) || 0,
+            durationSec: Number(item.durationSec) || 0
+          });
+        }
+      });
+
+      const sorted = Array.from(bestByUser.values()).sort(
+        (a, b) => (b.score - a.score) || (a.durationSec - b.durationSec)
+      );
+
+      const rowsHtml = sorted.map((row, idx) => {
+        const rank = idx + 1;
+        const medalClass = rank <= 3 ? `rank-${rank}` : "";
+        const isMe = state.nickname && row.nickname === state.nickname;
+        return `
+          <tr class="${isMe ? "me-row" : ""}">
+            <td><span class="rank-medal ${medalClass}">${rank}위</span></td>
+            <td>${escapeHtml(row.nickname)} ${isMe ? "(나)" : ""}</td>
+            <td><strong>${row.score}점</strong> (${row.correct}/${QUIZ_SIZE})</td>
+            <td>${formatTime(row.durationSec)}</td>
+          </tr>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <table class="ranking-table">
+          <thead>
+            <tr>
+              <th style="width: 80px;">순위</th>
+              <th>닉네임</th>
+              <th>최고 점수 (정답 수)</th>
+              <th>소요 시간</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
