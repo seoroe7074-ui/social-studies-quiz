@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>통합사회2 실전 마스터 퀴즈 (IV~V단원)</title>
+  <title>통합사회2 배틀 퀴즈 : 도전자 vs 사회쌤</title>
   <style>
     :root {
       --bg-page: #F6F1EB;
@@ -24,8 +24,10 @@
       --wrong-bg: #F9E6E3;
       --wrong-border: #C25949;
       --wrong-text: #7A2317;
+      --heart-red: #D64545;
+      --heart-empty: #D3C3B4;
       --shadow-sm: 0 2px 8px rgba(42, 27, 18, 0.06);
-      --shadow-md: 0 8px 24px rgba(42, 27, 18, 0.10);
+      --shadow-md: 0 8px 24px rgba(42, 27, 18, 0.12);
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-sm: 8px;
@@ -50,7 +52,7 @@
     header {
       background: linear-gradient(135deg, #4B2E1E 0%, #6D462F 100%);
       color: #FFFDF9;
-      padding: 18px 24px;
+      padding: 16px 24px;
       box-shadow: var(--shadow-sm);
       position: sticky;
       top: 0;
@@ -70,21 +72,20 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand-badge {
-      background-color: rgba(255, 253, 249, 0.16);
-      border: 1px solid rgba(255, 253, 249, 0.3);
+      background-color: rgba(255, 253, 249, 0.18);
+      border: 1px solid rgba(255, 253, 249, 0.35);
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      font-weight: 800;
     }
 
     .brand h1 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       letter-spacing: -0.02em;
     }
@@ -96,7 +97,7 @@
     }
 
     .sync-status {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       padding: 4px 10px;
       border-radius: 999px;
       background: rgba(255, 253, 249, 0.14);
@@ -109,8 +110,8 @@
       border: 1px solid rgba(255, 253, 249, 0.25);
       padding: 7px 14px;
       border-radius: var(--radius-sm);
-      font-size: 0.88rem;
-      font-weight: 600;
+      font-size: 0.86rem;
+      font-weight: 700;
       cursor: pointer;
       transition: all 0.2s;
     }
@@ -122,7 +123,7 @@
     main {
       max-width: 960px;
       width: 100%;
-      margin: 28px auto 60px;
+      margin: 24px auto 60px;
       padding: 0 20px;
       flex: 1;
     }
@@ -131,7 +132,7 @@
       background-color: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
-      padding: 32px;
+      padding: 28px;
       box-shadow: var(--shadow-md);
     }
 
@@ -152,39 +153,77 @@
         grid-template-columns: 1fr;
       }
       .card {
-        padding: 22px;
+        padding: 20px;
       }
     }
 
     .welcome-title {
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.3;
-      margin-bottom: 12px;
-      letter-spacing: -0.02em;
+      margin-bottom: 10px;
     }
 
     .welcome-desc {
       color: var(--text-sub);
-      font-size: 0.98rem;
-      margin-bottom: 24px;
+      font-size: 0.96rem;
+      margin-bottom: 20px;
+    }
+
+    .vs-preview {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      background: linear-gradient(135deg, #EFE6DB 0%, #E6D6C3 100%);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .vs-char {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vs-char-name {
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+    }
+
+    .vs-char-sub {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .vs-badge {
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--wrong-border);
+      background: var(--bg-surface);
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
     }
 
     .feature-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 28px;
+      gap: 10px;
     }
 
     .feature-list li {
       background-color: var(--bg-surface-sub);
       border: 1px solid var(--border);
-      padding: 12px 16px;
+      padding: 10px 14px;
       border-radius: var(--radius-md);
-      font-size: 0.93rem;
+      font-size: 0.9rem;
       display: flex;
       align-items: flex-start;
       gap: 10px;
@@ -234,10 +273,26 @@
       border-color: var(--primary);
     }
 
+    .form-input.invalid {
+      border-color: var(--wrong-border);
+      background-color: var(--wrong-bg);
+    }
+
     .form-hint {
       font-size: 0.82rem;
       color: var(--text-muted);
       margin-top: 6px;
+    }
+
+    .form-error {
+      font-size: 0.85rem;
+      color: var(--wrong-text);
+      font-weight: 700;
+      margin-top: 8px;
+      background-color: var(--wrong-bg);
+      border: 1px solid var(--wrong-border);
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
     }
 
     .btn-primary {
@@ -248,7 +303,7 @@
       padding: 14px 20px;
       border-radius: var(--radius-md);
       font-size: 1.05rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       transition: background-color 0.2s, transform 0.1s;
     }
@@ -257,8 +312,9 @@
       background-color: var(--primary-hover);
     }
 
-    .btn-primary:active {
-      transform: scale(0.99);
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
     }
 
     .btn-secondary {
@@ -278,94 +334,303 @@
       border-color: var(--accent);
     }
 
-    /* 퀴즈 진행 화면 */
-    .quiz-topbar {
+    /* 배틀 스테이지 (상단 대전 UI & 분필 투척 모션 무대) */
+    .battle-arena {
+      background: linear-gradient(180deg, #EFE5D8 0%, #E5D4C0 100%);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .battle-top-info {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .mode-pill {
-      background-color: var(--accent-soft);
-      color: var(--primary);
+      margin-bottom: 14px;
+      font-size: 0.86rem;
       font-weight: 800;
-      font-size: 0.85rem;
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
+      color: var(--primary);
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    .mode-pill.retry {
-      background-color: var(--wrong-bg);
-      color: var(--wrong-text);
-      border-color: var(--wrong-border);
+    .battle-stage-grid {
+      display: grid;
+      grid-template-columns: 1fr 84px 1fr;
+      align-items: stretch;
+      gap: 10px;
+      position: relative;
     }
 
-    .quiz-meta {
+    @media (max-width: 640px) {
+      .battle-stage-grid {
+        grid-template-columns: 1fr 44px 1fr;
+        gap: 6px;
+      }
+    }
+
+    .fighter-box {
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 10px;
       display: flex;
-      gap: 16px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+    }
+
+    .fighter-avatar-wrap {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      margin-bottom: 6px;
+    }
+
+    .fighter-avatar {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background-color: var(--bg-surface-sub);
+      border: 2.5px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .char-nickname-tag {
+      font-size: 0.96rem;
+      font-weight: 900;
+      color: var(--primary);
+      background-color: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 2px 12px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hearts-bar {
+      display: flex;
+      justify-content: center;
+      gap: 3px;
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    .heart {
+      color: var(--heart-red);
+      transition: transform 0.25s, color 0.25s;
+      display: inline-block;
+    }
+
+    .heart.lost {
+      color: var(--heart-empty);
+      transform: scale(0.82);
+    }
+
+    .teacher-role-sub {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      line-height: 1.2;
+    }
+
+    .battle-center-zone {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .battle-center-vs {
+      font-weight: 900;
+      font-size: 1.05rem;
+      color: var(--accent);
+      background: var(--bg-surface);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      z-index: 2;
+    }
+
+    /* 분필 투척 애니메이션 */
+    .chalk-projectile {
+      position: absolute;
+      top: 42%;
+      right: 18%;
+      width: 34px;
+      height: 9px;
+      background: linear-gradient(90deg, #FFFFFF 0%, #F2EFE9 80%, #E2DDD5 100%);
+      border: 1.5px solid #5D3A24;
+      border-radius: 3px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+      z-index: 30;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .chalk-projectile::after {
+      content: "";
+      position: absolute;
+      right: -14px;
+      top: 1px;
+      width: 12px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 2px;
+    }
+
+    @keyframes throwChalk {
+      0% {
+        opacity: 1;
+        right: 18%;
+        top: 38%;
+        transform: rotate(0deg) scale(1);
+      }
+      50% {
+        opacity: 1;
+        right: 50%;
+        top: 24%;
+        transform: rotate(-360deg) scale(1.2);
+      }
+      90% {
+        opacity: 1;
+        right: 76%;
+        top: 38%;
+        transform: rotate(-700deg) scale(1.15);
+      }
+      100% {
+        opacity: 0;
+        right: 80%;
+        top: 42%;
+        transform: rotate(-720deg) scale(0.6);
+      }
+    }
+
+    .chalk-projectile.flying {
+      animation: throwChalk 0.58s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    .impact-burst {
+      position: absolute;
+      top: -10px;
+      right: -12px;
+      background-color: #D64545;
+      color: #FFFDF9;
+      font-size: 0.75rem;
+      font-weight: 900;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 2px solid #FFFDF9;
+      box-shadow: 0 2px 8px rgba(214, 69, 69, 0.5);
+      z-index: 25;
+      pointer-events: none;
+      animation: popBadge 0.9s ease forwards;
+    }
+
+    .impact-burst.teacher-hit {
+      left: -12px;
+      right: auto;
+      background-color: #4F8A5B;
+      box-shadow: 0 2px 8px rgba(79, 138, 91, 0.5);
+    }
+
+    @keyframes popBadge {
+      0% { transform: scale(0.4) translateY(8px); opacity: 0; }
+      25% { transform: scale(1.18) translateY(-4px); opacity: 1; }
+      80% { transform: scale(1) translateY(-4px); opacity: 1; }
+      100% { transform: scale(0.9) translateY(-10px); opacity: 0; }
+    }
+
+    @keyframes shakeHit {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-9px) rotate(-2deg); }
+      30% { transform: translateX(9px) rotate(2deg); }
+      45% { transform: translateX(-7px) rotate(-1deg); }
+      60% { transform: translateX(7px) rotate(1deg); }
+      75% { transform: translateX(-4px); }
+    }
+
+    @keyframes teacherThrowPose {
+      0% { transform: translateX(0) rotate(0deg); }
+      30% { transform: translateX(8px) rotate(8deg); }
+      60% { transform: translateX(-12px) rotate(-10deg); }
+      100% { transform: translateX(0) rotate(0deg); }
+    }
+
+    .hit-shake {
+      animation: shakeHit 0.55s ease;
+      border-color: var(--wrong-border) !important;
+      background-color: #FFF3F1 !important;
+      box-shadow: 0 0 16px rgba(194, 89, 73, 0.45);
+    }
+
+    .teacher-angry-throw {
+      animation: teacherThrowPose 0.5s ease;
+      border-color: var(--wrong-border) !important;
+      box-shadow: 0 0 14px rgba(194, 89, 73, 0.35);
+    }
+
+    .teacher-damaged {
+      animation: shakeHit 0.5s ease;
+      border-color: var(--correct-border) !important;
+      background-color: #F2FAF3 !important;
+    }
+
+    .dialogue-bar {
+      margin-top: 14px;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
       font-size: 0.92rem;
       font-weight: 700;
-      color: var(--text-sub);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 10px;
-      background-color: var(--bg-surface-sub);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 24px;
-      border: 1px solid var(--border);
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--primary) 100%);
-      width: 0%;
-      transition: width 0.3s ease;
-    }
-
-    .q-nav-dots {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 24px;
-    }
-
-    .q-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background-color: var(--bg-surface);
-      color: var(--text-sub);
-      font-weight: 700;
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-
-    .q-dot.answered {
-      background-color: var(--accent-soft);
-      border-color: var(--accent);
-      color: var(--primary);
-    }
-
-    .q-dot.active {
-      background-color: var(--primary);
-      border-color: var(--primary);
-      color: #FFFDF9;
-    }
-
-    .question-header {
+      color: var(--text-main);
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .dialogue-speaker {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .speaker-student {
+      background-color: var(--correct-bg);
+      color: var(--correct-text);
+      border: 1px solid var(--correct-border);
+    }
+
+    .speaker-teacher {
+      background-color: var(--wrong-bg);
+      color: var(--wrong-text);
+      border: 1px solid var(--wrong-border);
+    }
+
+    /* 문제 영역 */
+    .question-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .q-number {
@@ -407,7 +672,7 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 28px;
+      margin-bottom: 20px;
     }
 
     .option-btn {
@@ -427,16 +692,27 @@
       line-height: 1.5;
     }
 
-    .option-btn:hover {
+    .option-btn:hover:not(:disabled) {
       background-color: var(--bg-surface-sub);
       border-color: var(--accent);
     }
 
-    .option-btn.selected {
-      background-color: var(--accent-soft);
-      border-color: var(--primary);
-      font-weight: 700;
-      box-shadow: 0 2px 6px rgba(93, 58, 36, 0.12);
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct-picked {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 800;
+    }
+
+    .option-btn.wrong-picked {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+      font-weight: 800;
     }
 
     .option-num {
@@ -455,24 +731,46 @@
       margin-top: 1px;
     }
 
-    .option-btn.selected .option-num {
-      background-color: var(--primary);
+    .option-btn.correct-picked .option-num {
+      background-color: var(--correct-border);
       color: #FFFDF9;
-      border-color: var(--primary);
+      border-color: var(--correct-border);
     }
 
-    .quiz-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      border-top: 1px solid var(--border);
-      padding-top: 20px;
+    .option-btn.wrong-picked .option-num {
+      background-color: var(--wrong-border);
+      color: #FFFDF9;
+      border-color: var(--wrong-border);
     }
 
-    .quiz-controls .btn-group {
-      display: flex;
-      gap: 10px;
+    .instant-feedback {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      border: 1.5px solid var(--border);
+    }
+
+    .instant-feedback.is-ok {
+      background-color: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+
+    .instant-feedback.is-fail {
+      background-color: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .feedback-title {
+      font-weight: 800;
+      font-size: 1.02rem;
+      margin-bottom: 6px;
+    }
+
+    .feedback-desc {
+      font-size: 0.92rem;
+      color: var(--text-main);
     }
 
     /* 결과 및 해설 화면 */
@@ -485,8 +783,12 @@
       margin-bottom: 24px;
     }
 
+    .result-banner.gameover {
+      background: linear-gradient(135deg, #6E241B 0%, #96382B 100%);
+    }
+
     .result-banner h2 {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       margin-bottom: 8px;
     }
 
@@ -510,7 +812,7 @@
     }
 
     .stat-val {
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 800;
       margin-top: 2px;
     }
@@ -663,7 +965,7 @@
       color: var(--primary);
     }
 
-    /* 랭킹 보드 */
+    /* 랭킹 테이블 */
     .ranking-header {
       display: flex;
       justify-content: space-between;
@@ -671,6 +973,12 @@
       margin-bottom: 18px;
       flex-wrap: wrap;
       gap: 10px;
+    }
+
+    #rankingContainer {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
     }
 
     .ranking-table {
@@ -686,11 +994,13 @@
       text-align: left;
       padding: 12px 14px;
       border-bottom: 2px solid var(--border);
+      white-space: nowrap;
     }
 
     .ranking-table td {
       padding: 12px 14px;
       border-bottom: 1px solid var(--border);
+      white-space: nowrap;
     }
 
     .ranking-table tr.me-row {
@@ -727,13 +1037,13 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <span class="brand-badge">통합사회2</span>
-        <h1>IV~V단원 실전 연습 문제 은행</h1>
+        <span class="brand-badge">통합사회2 배틀</span>
+        <h1>도전자 vs 사회쌤 퀴즈 대결</h1>
       </div>
       <div class="header-actions">
         <span id="syncStatusBadge" class="sync-status">랭킹 연동 준비 중...</span>
         <button type="button" class="btn-ghost" onclick="showView('welcome')">홈으로</button>
-        <button type="button" class="btn-ghost" onclick="openRanking()">참여자 랭킹</button>
+        <button type="button" class="btn-ghost" onclick="openRanking()">TOP 20 랭킹</button>
       </div>
     </div>
   </header>
@@ -743,65 +1053,131 @@
     <section id="view-welcome" class="card">
       <div class="welcome-grid">
         <div>
-          <h2 class="welcome-title">2학기 2회 정기시험 대비<br />50문항 무작위 실전 훈련</h2>
+          <h2 class="welcome-title">하트 5개로 사회쌤을 이겨라!<br />통합사회2 실전 배틀</h2>
           <p class="welcome-desc">
-            학습 자료(IV. 세계화와 평화 ~ V. 미래와 지속가능한 삶)의 핵심 개념과 출제 포인트를 바탕으로 엄선한 50문항 문제 은행입니다.
+            50문항 문제 은행에서 매판 무작위 20문제가 출제됩니다. 문제를 틀리면 사회쌤이 분필을 던지니 조심하세요!
           </p>
+
+          <div class="vs-preview">
+            <div class="vs-char">
+              <svg width="68" height="68" viewBox="0 0 100 100" aria-label="도전자 캐릭터">
+                <circle cx="50" cy="50" r="46" fill="#FFFDF9" stroke="#5D3A24" stroke-width="3"/>
+                <path d="M24 46 C22 72, 28 84, 34 86 L66 86 C72 84, 78 72, 76 46 Z" fill="#3B2314"/>
+                <path d="M26 88 C28 73, 40 69, 50 69 C60 69, 72 73, 74 88 Z" fill="#4A3222"/>
+                <polygon points="44,70 56,70 50,80" fill="#FFFDF9"/>
+                <path d="M45 73 L55 73 L52 79 L48 79 Z" fill="#C25949"/>
+                <circle cx="50" cy="46" r="19" fill="#FDE4D0"/>
+                <path d="M31 44 C32 27, 68 27, 69 44 C64 36, 56 38, 50 42 C44 38, 36 36, 31 44 Z" fill="#3B2314"/>
+                <circle cx="43" cy="48" r="2.4" fill="#2A1B12"/>
+                <circle cx="57" cy="48" r="2.4" fill="#2A1B12"/>
+                <ellipse cx="39" cy="52" rx="3" ry="1.6" fill="#F29B8E" opacity="0.7"/>
+                <ellipse cx="61" cy="52" rx="3" ry="1.6" fill="#F29B8E" opacity="0.7"/>
+                <path d="M46 55 Q50 59 54 55" stroke="#2A1B12" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+              <span class="vs-char-name">나 (도전자)</span>
+              <span class="vs-char-sub">목숨 ♥♥♥♥♥ (5개)</span>
+            </div>
+
+            <div class="vs-badge">VS</div>
+
+            <div class="vs-char">
+              <svg width="68" height="68" viewBox="0 0 100 100" aria-label="사회쌤">
+                <circle cx="50" cy="50" r="46" fill="#FFFDF9" stroke="#5D3A24" stroke-width="3"/>
+                <path d="M24 88 C26 72, 38 68, 50 68 C62 68, 74 72, 76 88 Z" fill="#2F241D"/>
+                <polygon points="44,68 56,68 50,82" fill="#FFFDF9"/>
+                <polygon points="48,70 52,70 53,84 50,87 47,84" fill="#A06235"/>
+                <circle cx="50" cy="46" r="19" fill="#F6D5B8"/>
+                <path d="M31 43 C30 25, 70 25, 69 43 C66 32, 54 31, 46 35 C39 33, 33 36, 31 43 Z" fill="#261A12"/>
+                <rect x="36" y="43" width="11" height="8" rx="2" fill="none" stroke="#2A1B12" stroke-width="2"/>
+                <rect x="53" y="43" width="11" height="8" rx="2" fill="none" stroke="#2A1B12" stroke-width="2"/>
+                <line x1="47" y1="47" x2="53" y2="47" stroke="#2A1B12" stroke-width="2"/>
+                <circle cx="41.5" cy="47" r="1.8" fill="#2A1B12"/>
+                <circle cx="58.5" cy="47" r="1.8" fill="#2A1B12"/>
+                <path d="M44 56 Q50 58 56 54" stroke="#2A1B12" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+              <span class="vs-char-name">사회쌤</span>
+              <span class="vs-char-sub">출제자 보스</span>
+            </div>
+          </div>
+
           <ul class="feature-list">
             <li>
-              <span class="feature-icon">01</span>
-              <div><strong>매 회차 무작위 15문항 출제:</strong> 50개의 5지 선다 문제 은행에서 매번 새로운 조합으로 15문제가 출제됩니다.</div>
+              <span class="feature-icon">♥5</span>
+              <div><strong>목숨 5개 서바이벌:</strong> 틀릴 때마다 화난 사회쌤이 분필을 던지며 하트가 1개씩 깨집니다!</div>
             </li>
             <li>
-              <span class="feature-icon">02</span>
-              <div><strong>즉시 채점 및 오답 해설:</strong> 제출 즉시 점수와 함께 모든 문항의 정답 근거와 오답 함정을 안내합니다.</div>
+              <span class="feature-icon">20</span>
+              <div><strong>무작위 20라운드 대결:</strong> 50문항 문제 은행에서 매번 새로운 20문제가 출제되며 즉시 정·오답을 판정합니다.</div>
             </li>
             <li>
-              <span class="feature-icon">03</span>
-              <div><strong>틀린 문제 집중 재도전:</strong> 틀린 문항만 따로 추출하여 완벽히 이해할 때까지 반복해서 다시 풀 수 있습니다.</div>
-            </li>
-            <li>
-              <span class="feature-icon">04</span>
-              <div><strong>닉네임 기반 실시간 랭킹:</strong> 별도의 개인정보 없이 나만의 닉네임으로 참여자 간 순위를 확인할 수 있습니다.</div>
+              <span class="feature-icon">★</span>
+              <div><strong>명예의 전당 TOP 20:</strong> 완주 점수와 클리어 시간을 기준으로 상위 20명의 순위가 실시간 반영됩니다.</div>
             </li>
           </ul>
         </div>
 
         <div class="start-box">
           <div>
-            <h3 style="color: var(--primary); margin-bottom: 16px; font-size: 1.15rem;">응시자 닉네임 등록</h3>
+            <h3 style="color: var(--primary); margin-bottom: 16px; font-size: 1.15rem;">도전자 닉네임 등록</h3>
             <div class="form-group">
-              <label for="inputNickname">닉네임</label>
-              <input type="text" id="inputNickname" class="form-input" placeholder="예: 지리마스터, 세계시민204" maxlength="16" />
-              <p class="form-hint">실명·학번 대신 랭킹 보드에 표시될 자유로운 닉네임을 입력해 주세요.</p>
+              <label for="inputNickname">내 캐릭터 닉네임 (2~12자)</label>
+              <input type="text" id="inputNickname" class="form-input" placeholder="예: 사회만점각, 지리요정" maxlength="12" oninput="handleNicknameInput()" />
+              <p class="form-hint">건전한 한글·영문·숫자 닉네임을 입력해 주세요. (비속어·사칭·중복 차단)</p>
+              <div id="nickErrorBox" class="form-error hidden"></div>
             </div>
           </div>
 
           <div>
-            <button type="button" class="btn-primary" onclick="startNewQuiz()">새로운 15문제 세트 시작하기</button>
+            <button type="button" id="btnStartQuiz" class="btn-primary" onclick="startNewQuiz()">사회쌤에게 도전하기 (Start!)</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 2. 퀴즈 풀이 화면 -->
+    <!-- 2. 배틀 퀴즈 풀이 화면 -->
     <section id="view-quiz" class="card hidden">
-      <div class="quiz-topbar">
-        <span id="quizModePill" class="mode-pill">실전 세트 (무작위 15문항)</span>
-        <div class="quiz-meta">
-          <span id="playerLabel">응시자: -</span>
+      <div class="battle-arena" id="battleArena">
+        <div id="chalkProjectile" class="chalk-projectile"></div>
+
+        <div class="battle-top-info">
+          <span id="quizModePill">ROUND 1 / 20</span>
           <span id="timerLabel">경과 시간: 00:00</span>
+        </div>
+
+        <div class="battle-stage-grid">
+          <!-- 왼쪽: 내 캐릭터 + 아래 본인 닉네임 -->
+          <div id="studentCard" class="fighter-box student">
+            <div class="fighter-avatar-wrap" id="studentAvatarWrap">
+              <div class="fighter-avatar" id="studentAvatar"></div>
+            </div>
+            <div id="studentNameLabel" class="char-nickname-tag">도전자</div>
+            <div id="heartsBar" class="hearts-bar" title="남은 목숨">
+              <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
+            </div>
+          </div>
+
+          <div class="battle-center-zone">
+            <div class="battle-center-vs">VS</div>
+          </div>
+
+          <!-- 오른쪽: 사회쌤 (체력바 제거) -->
+          <div id="teacherCard" class="fighter-box teacher">
+            <div class="fighter-avatar-wrap" id="teacherAvatarWrap">
+              <div class="fighter-avatar" id="teacherAvatar"></div>
+            </div>
+            <div class="char-nickname-tag">사회쌤</div>
+            <span class="teacher-role-sub">출제자 보스</span>
+          </div>
+        </div>
+
+        <div class="dialogue-bar">
+          <span id="dialogueSpeaker" class="dialogue-speaker speaker-teacher">사회쌤</span>
+          <span id="dialogueText">"자, 교과서 덮고! 20문제 다 맞히기 전엔 집에 못 간다?"</span>
         </div>
       </div>
 
-      <div class="progress-track">
-        <div id="progressFill" class="progress-fill"></div>
-      </div>
-
-      <div id="qNavDots" class="q-nav-dots"></div>
-
       <div class="question-header">
-        <span id="qNumber" class="q-number">문제 1 / 15</span>
+        <span id="qNumber" class="q-number">문제 1 / 20</span>
         <span id="qUnitTag" class="q-unit-tag">IV. 세계화와 평화</span>
       </div>
 
@@ -809,28 +1185,31 @@
       <div id="qPassage" class="q-passage hidden"></div>
       <div id="optionsList" class="options-list"></div>
 
-      <div class="quiz-controls">
-        <button type="button" class="btn-secondary" id="btnPrev" onclick="moveQuestion(-1)">← 이전 문제</button>
-        <div class="btn-group">
-          <button type="button" class="btn-secondary" id="btnNext" onclick="moveQuestion(1)">다음 문제 →</button>
-          <button type="button" class="btn-primary" id="btnSubmit" style="width: auto; padding: 12px 24px;" onclick="submitQuiz()">제출 및 채점하기</button>
-        </div>
+      <div id="instantFeedback" class="instant-feedback hidden">
+        <div id="feedbackTitle" class="feedback-title"></div>
+        <div id="feedbackDesc" class="feedback-desc"></div>
+      </div>
+
+      <div style="display: flex; justify-content: flex-end;">
+        <button type="button" id="btnNextRound" class="btn-primary hidden" style="width: auto; padding: 13px 26px;" onclick="nextRound()">
+          다음 라운드 진행 →
+        </button>
       </div>
     </section>
 
     <!-- 3. 결과 및 오답 풀이 화면 -->
     <section id="view-result" class="card hidden">
-      <div class="result-banner">
-        <h2 id="resultTitle">학습 결과 리포트</h2>
+      <div id="resultBanner" class="result-banner">
+        <h2 id="resultTitle">대결 결과 리포트</h2>
         <p id="resultSubtitle">수고하셨습니다! 아래에서 정답과 오답 해설을 확인하세요.</p>
         <div class="score-stats">
           <div class="stat-box">
-            <div class="stat-label">환산 점수</div>
+            <div class="stat-label">최종 점수</div>
             <div id="statScore" class="stat-val">0점</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">정답 수</div>
-            <div id="statCorrect" class="stat-val">0 / 15</div>
+            <div class="stat-label">정답 수 / 남은 목숨</div>
+            <div id="statCorrect" class="stat-val">0문항 / ♥0</div>
           </div>
           <div class="stat-box">
             <div class="stat-label">소요 시간</div>
@@ -844,15 +1223,15 @@
           틀린 문제만 다시 풀기 (0문항)
         </button>
         <button type="button" class="btn-primary" style="flex: 1;" onclick="startNewQuiz()">
-          새로운 15문제 무작위 도전
+          사회쌤에게 재도전 (새 20문제)
         </button>
         <button type="button" class="btn-secondary" onclick="openRanking()">
-          참여자 랭킹 확인
+          TOP 20 랭킹 확인
         </button>
       </div>
 
       <div class="filter-bar">
-        <h3 style="color: var(--primary); font-size: 1.1rem;">문항별 정·오답 및 해설</h3>
+        <h3 style="color: var(--primary); font-size: 1.1rem;">대결 기록 및 문항별 해설</h3>
         <div class="filter-tabs">
           <button type="button" class="filter-tab active" data-filter="all" onclick="filterReview('all', this)">전체 보기</button>
           <button type="button" class="filter-tab" data-filter="wrong" onclick="filterReview('wrong', this)">오답만 보기</button>
@@ -867,14 +1246,14 @@
     <section id="view-ranking" class="card hidden">
       <div class="ranking-header">
         <div>
-          <h2 style="color: var(--primary); font-size: 1.4rem;">참여자 실시간 랭킹</h2>
+          <h2 style="color: var(--primary); font-size: 1.4rem;">명예의 전당 TOP 20</h2>
           <p id="rankingSubDesc" style="color: var(--text-sub); font-size: 0.9rem;">
-            정규 15문제 세트 기준 최고 기록 순위입니다. (동점 시 풀이 시간이 짧은 순)
+            사회쌤과의 정규 20라운드 대결 기준 상위 20명 순위입니다. (동점 시 빠른 시간 순)
           </p>
         </div>
         <div style="display: flex; gap: 8px;">
           <button type="button" class="btn-secondary" onclick="refreshRanking()">새로고침</button>
-          <button type="button" class="btn-primary" style="width: auto; padding: 10px 18px;" onclick="startNewQuiz()">문제 풀러 가기</button>
+          <button type="button" class="btn-primary" style="width: auto; padding: 10px 18px;" onclick="startNewQuiz()">도전하기</button>
         </div>
       </div>
 
@@ -883,16 +1262,83 @@
   </main>
 
   <script>
-    // =========================================================================
-    // [Google 스프레드시트 실시간 랭킹 연동 URL]
-    // =========================================================================
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw1ycKsqEwUIZ2Iiu_33yRZG9Rh557wu4VbzP3pbkQPpuSpKvN7ylFKeg9Scby0_vZWaA/exec";
 
     // =========================================================================
-    // [50문항 5지 선다 문제 은행] (학습지 전 범위 수록)
+    // [프론트엔드 즉시 차단용 금지어·비속어 필터]
     // =========================================================================
+    const BAD_WORDS = [
+      "시발", "씨발", "ㅅㅂ", "ㅆㅂ", "병신", "ㅂㅅ", "개새끼", "새끼", "ㅅㄲ",
+      "존나", "ㅈㄴ", "좆", "ㅈ같", "미친", "ㅁㅊ", "지랄", "ㅈㄹ", "닥쳐",
+      "느금", "ㄴㄱㅁ", "애미", "애비", "창녀", "보지", "자지", "섹스", "야동",
+      "일베", "메갈", "한남", "김치녀", "틀딱", "장애인", "찐따", "왕따",
+      "선생", "교사", "출제자", "관리자", "admin", "fuck", "shit", "bitch", "asshole"
+    ];
+
+    function validateNicknameFormat(rawNick) {
+      const trimmed = String(rawNick || "").trim();
+      if (!trimmed) {
+        return { valid: false, reason: "먼저 내 캐릭터의 닉네임을 입력해 주세요." };
+      }
+      if (trimmed.length < 2 || trimmed.length > 12) {
+        return { valid: false, reason: "닉네임은 2글자 이상 12글자 이하로 입력해 주세요." };
+      }
+      if (!/^[가-힣a-zA-Z0-9\s]+$/.test(trimmed)) {
+        return { valid: false, reason: "완성된 한글, 영문, 숫자만 사용할 수 있습니다. (초성·특수문자 불가)" };
+      }
+      if (/^[0-9\s]+$/.test(trimmed)) {
+        return { valid: false, reason: "숫자만으로 이루어진 닉네임은 사용할 수 없습니다." };
+      }
+      // 공백과 숫자를 제거한 뒤 금지어 대조 (예: '시1발', '시 발' 우회 차단)
+      const normalized = trimmed.toLowerCase().replace(/[\s0-9]/g, "");
+      const hasBadWord = BAD_WORDS.some(word => normalized.includes(word));
+      if (hasBadWord) {
+        return { valid: false, reason: "부적절한 비속어나 사칭 금지어가 포함되어 있습니다. 다른 닉네임을 입력해 주세요." };
+      }
+      return { valid: true, nickname: trimmed };
+    }
+
+    function handleNicknameInput() {
+      const val = document.getElementById("inputNickname").value;
+      if (!val.trim()) {
+        clearNickError();
+        return;
+      }
+      const normalized = val.toLowerCase().replace(/[\s0-9]/g, "");
+      const hasBadWord = BAD_WORDS.some(word => normalized.includes(word));
+      if (hasBadWord) {
+        showNickError("부적절한 비속어나 사칭 금지어가 포함되어 있습니다. 다른 닉네임을 입력해 주세요.", false);
+      } else {
+        clearNickError();
+      }
+    }
+
+    const AVATARS = {
+      studentNormal: `<svg width="70" height="70" viewBox="0 0 100 100"><path d="M24 46 C22 72, 28 84, 34 86 L66 86 C72 84, 78 72, 76 46 Z" fill="#3B2314"/><path d="M26 88 C28 73, 40 69, 50 69 C60 69, 72 73, 74 88 Z" fill="#4A3222"/><polygon points="44,70 56,70 50,80" fill="#FFFDF9"/><path d="M45 73 L55 73 L52 79 L48 79 Z" fill="#C25949"/><circle cx="50" cy="46" r="19" fill="#FDE4D0"/><path d="M31 44 C32 27, 68 27, 69 44 C64 36, 56 38, 50 42 C44 38, 36 36, 31 44 Z" fill="#3B2314"/><circle cx="43" cy="48" r="2.5" fill="#2A1B12"/><circle cx="57" cy="48" r="2.5" fill="#2A1B12"/><ellipse cx="39" cy="52" rx="3" ry="1.6" fill="#F29B8E" opacity="0.75"/><ellipse cx="61" cy="52" rx="3" ry="1.6" fill="#F29B8E" opacity="0.75"/><path d="M46 55 Q50 59 54 55" stroke="#2A1B12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      studentHurt: `<svg width="70" height="70" viewBox="0 0 100 100"><path d="M24 46 C22 72, 28 84, 34 86 L66 86 C72 84, 78 72, 76 46 Z" fill="#3B2314"/><path d="M26 88 C28 73, 40 69, 50 69 C60 69, 72 73, 74 88 Z" fill="#4A3222"/><polygon points="44,70 56,70 50,80" fill="#FFFDF9"/><path d="M45 73 L55 73 L52 79 L48 79 Z" fill="#C25949"/><circle cx="50" cy="46" r="19" fill="#FDE4D0"/><path d="M31 44 C32 27, 68 27, 69 44 C64 36, 56 38, 50 42 C44 38, 36 36, 31 44 Z" fill="#3B2314"/><circle cx="62" cy="29" r="5.5" fill="#E05A47" stroke="#7A2317" stroke-width="1.5"/><polyline points="39,45 45,48 39,51" fill="none" stroke="#2A1B12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="61,45 55,48 61,51" fill="none" stroke="#2A1B12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M35 51 Q33 56 35 58 Q37 56 35 51 Z" fill="#6BB6FF"/><path d="M65 51 Q63 56 65 58 Q67 56 65 51 Z" fill="#6BB6FF"/><path d="M45 57 Q47.5 53 50 57 Q52.5 53 55 57" stroke="#7A2317" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>`,
+      teacherNormal: `<svg width="70" height="70" viewBox="0 0 100 100"><path d="M24 88 C26 72, 38 68, 50 68 C62 68, 74 72, 76 88 Z" fill="#2F241D"/><polygon points="44,68 56,68 50,82" fill="#FFFDF9"/><polygon points="48,70 52,70 53,84 50,87 47,84" fill="#A06235"/><circle cx="50" cy="46" r="19" fill="#F6D5B8"/><path d="M31 43 C30 25, 70 25, 69 43 C66 32, 54 31, 46 35 C39 33, 33 36, 31 43 Z" fill="#261A12"/><rect x="36" y="43" width="11" height="8" rx="2" fill="none" stroke="#2A1B12" stroke-width="2"/><rect x="53" y="43" width="11" height="8" rx="2" fill="none" stroke="#2A1B12" stroke-width="2"/><line x1="47" y1="47" x2="53" y2="47" stroke="#2A1B12" stroke-width="2"/><circle cx="41.5" cy="47" r="1.8" fill="#2A1B12"/><circle cx="58.5" cy="47" r="1.8" fill="#2A1B12"/><path d="M44 56 Q50 58 56 54" stroke="#2A1B12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`,
+      teacherAngry: `<svg width="70" height="70" viewBox="0 0 100 100"><path d="M24 88 C26 72, 38 68, 50 68 C62 68, 74 72, 76 88 Z" fill="#2F241D"/><polygon points="44,68 56,68 50,82" fill="#FFFDF9"/><polygon points="48,70 52,70 53,84 50,87 47,84" fill="#C25949"/><circle cx="50" cy="46" r="19" fill="#F2B39B"/><path d="M31 43 C30 25, 70 25, 69 43 C66 32, 54 31, 46 35 C39 33, 33 36, 31 43 Z" fill="#261A12"/><path d="M62 26 L65 30 L69 27 M63 33 L66 30 L70 33" stroke="#D64545" stroke-width="2.2" fill="none" stroke-linecap="round"/><line x1="36" y1="39" x2="47" y2="43" stroke="#2A1B12" stroke-width="2.6" stroke-linecap="round"/><line x1="64" y1="39" x2="53" y2="43" stroke="#2A1B12" stroke-width="2.6" stroke-linecap="round"/><rect x="36" y="43" width="11" height="8" rx="2" fill="#FFFDF9" fill-opacity="0.4" stroke="#2A1B12" stroke-width="2"/><rect x="53" y="43" width="11" height="8" rx="2" fill="#FFFDF9" fill-opacity="0.4" stroke="#2A1B12" stroke-width="2"/><line x1="47" y1="47" x2="53" y2="47" stroke="#2A1B12" stroke-width="2"/><circle cx="41.5" cy="47" r="2" fill="#7A2317"/><circle cx="58.5" cy="47" r="2" fill="#7A2317"/><ellipse cx="50" cy="57" rx="6" ry="4.5" fill="#7A2317" stroke="#2A1B12" stroke-width="1.8"/></svg>`,
+      teacherHurt: `<svg width="70" height="70" viewBox="0 0 100 100"><path d="M24 88 C26 72, 38 68, 50 68 C62 68, 74 72, 76 88 Z" fill="#2F241D"/><polygon points="44,68 56,68 50,82" fill="#FFFDF9"/><polygon points="48,70 52,70 53,84 50,87 47,84" fill="#A06235"/><circle cx="50" cy="46" r="19" fill="#F6D5B8"/><path d="M31 43 C30 25, 70 25, 69 43 C66 32, 54 31, 46 35 C39 33, 33 36, 31 43 Z" fill="#261A12"/><g transform="rotate(-7 50 47)"><rect x="36" y="43" width="11" height="8" rx="2" fill="none" stroke="#2A1B12" stroke-width="2"/><rect x="53" y="43" width="11" height="8" rx="2" fill="none" stroke="#2A1B12" stroke-width="2"/><line x1="47" y1="47" x2="53" y2="47" stroke="#2A1B12" stroke-width="2"/></g><polyline points="39,45 44,47.5 39,50" fill="none" stroke="#2A1B12" stroke-width="2.2" stroke-linecap="round"/><polyline points="61,45 56,47.5 61,50" fill="none" stroke="#2A1B12" stroke-width="2.2" stroke-linecap="round"/><path d="M68 38 Q66 43 68 45 Q70 43 68 38 Z" fill="#6BB6FF"/><path d="M45 57 Q50 54 55 57" stroke="#2A1B12" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+    };
+
+    const DIALOGUES = {
+      start: { speaker: "teacher", text: '"자, 교과서 덮고! 20문제 다 풀기 전엔 집에 못 간다?"' },
+      correct: [
+        { speaker: "student", text: '"정답! 이 정도는 수업 시간에 다 필기해 뒀다구요!"' },
+        { speaker: "student", text: '"사회쌤, 함정 선지 다 보였어요! 다음 문제 내주세요!"' },
+        { speaker: "student", text: '"완벽 이해 완료! 제 실력 어때요, 쌤?"' },
+        { speaker: "teacher", text: '"크헉! 제법인데?! 학습지를 아주 꼼꼼히 복습했구나!"' }
+      ],
+      wrong: [
+        { speaker: "teacher", text: '"에잇! 수업 시간에 별표 치라고 했지?! (분필 투척!) 하트 하나 깎인다!"' },
+        { speaker: "student", text: '"아야!! 쌤 분필 아파요...!! 다음 문제는 꼭 맞힐게요!"' },
+        { speaker: "teacher", text: '"거기 함정에 딱 걸렸네! (분필 휙!) 해설 똑바로 읽어!"' },
+        { speaker: "student", text: '"으악, 이마에 분필 맞았어...! 남은 하트로 꼭 만회할게요!"' }
+      ],
+      danger: { speaker: "teacher", text: '"목숨이 딱 1개 남았다! 한 번만 더 틀리면 분필 한 통 다 날아간다!"' }
+    };
+
     const QUESTION_BANK = [
-      // --- IV-01. 세계화의 양상과 문제 (1~9) ---
       {
         id: 1,
         unit: "IV-01. 세계화의 양상과 문제",
@@ -1022,8 +1468,6 @@
         answer: 3,
         explanation: "국가 간 빈부 격차 해소를 위해서는 선진국의 공적 개발 원조(ODA)와 기술 이전 등 개발 도상국의 경제적 자립 지원이 강화되어야 합니다."
       },
-
-      // --- IV-02. 평화를 위한 국제 사회의 노력 (10~17) ---
       {
         id: 10,
         unit: "IV-02. 평화를 위한 국제 사회의 노력",
@@ -1138,8 +1582,6 @@
         answer: 1,
         explanation: "전쟁 같은 물리적 폭력이 없더라도 빈곤, 경제적 착취 등 불공정한 사회 구조로 인한 '구조적 폭력'이 존재하면 진정한 평화(적극적 평화)가 아닙니다."
       },
-
-      // --- IV-03. 남북 분단 및 동아시아 역사 갈등 (18~21) ---
       {
         id: 18,
         unit: "IV-03. 남북 분단 및 동아시아 역사 갈등",
@@ -1198,8 +1640,6 @@
         answer: 4,
         explanation: "제시된 ㄱ, ㄴ, ㄷ, ㄹ 모두 동아시아 역사 갈등 극복과 공동의 역사 인식을 위해 추진된 정부 및 학계·시민 단체의 노력입니다."
       },
-
-      // --- V-01. 세계의 인구와 인구 문제 (22~36) ---
       {
         id: 22,
         unit: "V-01. 세계의 인구와 인구 문제",
@@ -1414,8 +1854,6 @@
         answer: 1,
         explanation: "개발 도상국은 촌락의 생활 환경 개선과 중소도시 육성 정책을 통해 대도시로의 급격한 인구 집중과 도시 문제를 완화하고자 노력합니다."
       },
-
-      // --- V-02. 세계의 에너지 자원과 지속가능한 발전 (37~50) ---
       {
         id: 37,
         unit: "V-02. 에너지 자원과 지속가능한 발전",
@@ -1617,11 +2055,9 @@
       }
     ];
 
-    // =========================================================================
-    // [애플리케이션 상태 관리]
-    // =========================================================================
-    const LOCAL_RANK_KEY = "tongsa2_local_rankings_v2";
-    const QUIZ_SIZE = 15;
+    const MY_NICK_KEY = "tongsa2_my_owned_nick";
+    const QUIZ_SIZE = 20;
+    const MAX_LIVES = 5;
 
     let state = {
       nickname: "",
@@ -1629,31 +2065,54 @@
       questions: [],
       userAnswers: [],
       currentIndex: 0,
+      lives: MAX_LIVES,
+      correctCount: 0,
+      isQuestionAnswered: false,
       startTime: null,
       elapsedSeconds: 0,
       timerInterval: null,
       lastWrongQuestions: []
     };
 
-    // 초기화
     window.addEventListener("DOMContentLoaded", () => {
       updateSyncBadge();
-      const savedNick = localStorage.getItem("tongsa2_last_nickname");
-      if (savedNick) {
-        document.getElementById("inputNickname").value = savedNick;
-      }
+      try {
+        const myOwnedNick = localStorage.getItem(MY_NICK_KEY);
+        if (myOwnedNick) {
+          const check = validateNicknameFormat(myOwnedNick);
+          if (check.valid) {
+            document.getElementById("inputNickname").value = check.nickname;
+            state.nickname = check.nickname;
+          }
+        }
+      } catch (e) {}
     });
 
     function updateSyncBadge() {
       const badge = document.getElementById("syncStatusBadge");
       if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith("https://")) {
-        badge.textContent = "실시간 랭킹 연동됨";
+        badge.textContent = "실시간 TOP 20 연동됨";
       } else {
         badge.textContent = "로컬 모드";
       }
     }
 
-    // 화면 전환
+    function showNickError(msg, shouldFocus = true) {
+      const input = document.getElementById("inputNickname");
+      const box = document.getElementById("nickErrorBox");
+      input.classList.add("invalid");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      if (shouldFocus) input.focus();
+    }
+
+    function clearNickError() {
+      const input = document.getElementById("inputNickname");
+      const box = document.getElementById("nickErrorBox");
+      input.classList.remove("invalid");
+      box.classList.add("hidden");
+    }
+
     function showView(viewName) {
       ["welcome", "quiz", "result", "ranking"].forEach(name => {
         document.getElementById(`view-${name}`).classList.add("hidden");
@@ -1662,7 +2121,6 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // 배열 무작위 셔플 (Fisher-Yates)
     function shuffleArray(arr) {
       const copy = [...arr];
       for (let i = copy.length - 1; i > 0; i--) {
@@ -1672,91 +2130,207 @@
       return copy;
     }
 
-    // 시간 포맷 (MM:SS)
     function formatTime(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, "0");
       const s = String(sec % 60).padStart(2, "0");
       return `${m}:${s}`;
     }
 
-    // 새 15문항 퀴즈 시작
-    function startNewQuiz() {
-      const nickInput = document.getElementById("inputNickname").value.trim();
-      const nickname = nickInput || state.nickname || "익명탐구자";
-      state.nickname = nickname;
-      localStorage.setItem("tongsa2_last_nickname", nickname);
-
-      const selectedQuestions = shuffleArray(QUESTION_BANK).slice(0, QUIZ_SIZE);
-      initQuizSession(selectedQuestions, false);
+    async function fetchTakenNicknames() {
+      if (window.location.protocol === "file:") {
+        return [];
+      }
+      if (!GOOGLE_SCRIPT_URL || !GOOGLE_SCRIPT_URL.trim().startsWith("https://")) {
+        return [];
+      }
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 3000);
+        const url = `${GOOGLE_SCRIPT_URL.trim()}?mode=nicknames&t=${Date.now()}`;
+        const res = await fetch(url, { cache: "no-store", signal: controller.signal });
+        clearTimeout(timeoutId);
+        if (res.ok) {
+          const list = await res.json();
+          if (Array.isArray(list)) {
+            return list.map(n => String(n).trim().toLowerCase());
+          }
+        }
+      } catch (err) {
+        console.warn("중복 닉네임 확인 생략:", err);
+      }
+      return [];
     }
 
-    // 틀린 문제만 다시 풀기
+    async function startNewQuiz() {
+      const nickInputVal = document.getElementById("inputNickname").value;
+      const rawCandidate = nickInputVal.trim() ? nickInputVal : state.nickname;
+
+      const formatCheck = validateNicknameFormat(rawCandidate);
+      if (!formatCheck.valid) {
+        showView("welcome");
+        showNickError(formatCheck.reason, true);
+        return;
+      }
+
+      const candidate = formatCheck.nickname;
+
+      let myOwnedNick = "";
+      try {
+        myOwnedNick = (localStorage.getItem(MY_NICK_KEY) || "").trim().toLowerCase();
+      } catch (e) {}
+      const isMyOwnNick = myOwnedNick && candidate.toLowerCase() === myOwnedNick;
+
+      if (!isMyOwnNick && window.location.protocol !== "file:") {
+        const startBtn = document.getElementById("btnStartQuiz");
+        if (startBtn) {
+          startBtn.disabled = true;
+          startBtn.textContent = "닉네임 중복 확인 중...";
+        }
+
+        const takenList = await fetchTakenNicknames();
+
+        if (startBtn) {
+          startBtn.disabled = false;
+          startBtn.textContent = "사회쌤에게 도전하기 (Start!)";
+        }
+
+        if (takenList.includes(candidate.toLowerCase())) {
+          showView("welcome");
+          showNickError(`"${candidate}"은(는) 이미 다른 참여자가 사용 중인 닉네임입니다. 다른 닉네임을 설정해 주세요.`, true);
+          return;
+        }
+      }
+
+      clearNickError();
+      state.nickname = candidate;
+      try {
+        localStorage.setItem(MY_NICK_KEY, candidate);
+      } catch (e) {}
+
+      const selectedQuestions = shuffleArray(QUESTION_BANK).slice(0, QUIZ_SIZE);
+      initBattleSession(selectedQuestions, false);
+    }
+
     function startWrongRetry() {
       if (!state.lastWrongQuestions || state.lastWrongQuestions.length === 0) return;
       const retryQuestions = shuffleArray(state.lastWrongQuestions);
-      initQuizSession(retryQuestions, true);
+      initBattleSession(retryQuestions, true);
     }
 
-    // 퀴즈 세션 초기화
-    function initQuizSession(questions, isRetry) {
+    function resetCharacterPoses() {
+      document.getElementById("studentAvatar").innerHTML = AVATARS.studentNormal;
+      document.getElementById("teacherAvatar").innerHTML = AVATARS.teacherNormal;
+      document.getElementById("studentCard").classList.remove("hit-shake");
+      document.getElementById("teacherCard").classList.remove("teacher-angry-throw", "teacher-damaged");
+      document.getElementById("chalkProjectile").classList.remove("flying");
+      document.querySelectorAll(".impact-burst").forEach(el => el.remove());
+    }
+
+    function initBattleSession(questions, isRetry) {
       clearInterval(state.timerInterval);
       state.isRetryMode = isRetry;
       state.questions = questions;
       state.userAnswers = new Array(questions.length).fill(null);
       state.currentIndex = 0;
+      state.lives = MAX_LIVES;
+      state.correctCount = 0;
+      state.isQuestionAnswered = false;
       state.startTime = Date.now();
       state.elapsedSeconds = 0;
 
-      const pill = document.getElementById("quizModePill");
-      if (isRetry) {
-        pill.textContent = `오답 집중 복습 (${questions.length}문항)`;
-        pill.classList.add("retry");
-      } else {
-        pill.textContent = `실전 세트 (무작위 ${questions.length}문항)`;
-        pill.classList.remove("retry");
-      }
-
-      document.getElementById("playerLabel").textContent = `닉네임: ${state.nickname}`;
+      document.getElementById("studentNameLabel").textContent = state.nickname;
       document.getElementById("timerLabel").textContent = "경과 시간: 00:00";
+
+      resetCharacterPoses();
+      updateDialogue(DIALOGUES.start);
+      updateBattleStatusUI();
 
       state.timerInterval = setInterval(() => {
         state.elapsedSeconds = Math.floor((Date.now() - state.startTime) / 1000);
         document.getElementById("timerLabel").textContent = `경과 시간: ${formatTime(state.elapsedSeconds)}`;
       }, 1000);
 
-      renderNavDots();
       renderQuestion();
       showView("quiz");
     }
 
-    // 상단 문항 번호 도트 렌더링
-    function renderNavDots() {
-      const container = document.getElementById("qNavDots");
-      container.innerHTML = "";
-      state.questions.forEach((_, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "q-dot";
-        if (state.userAnswers[idx] !== null) btn.classList.add("answered");
-        if (idx === state.currentIndex) btn.classList.add("active");
-        btn.textContent = idx + 1;
-        btn.onclick = () => {
-          state.currentIndex = idx;
-          renderNavDots();
-          renderQuestion();
-        };
-        container.appendChild(btn);
-      });
+    function updateBattleStatusUI() {
+      const heartsBar = document.getElementById("heartsBar");
+      let heartsHtml = "";
+      for (let i = 1; i <= MAX_LIVES; i++) {
+        heartsHtml += `<span class="heart ${i <= state.lives ? "" : "lost"}">♥</span>`;
+      }
+      heartsBar.innerHTML = heartsHtml;
 
-      const answeredCount = state.userAnswers.filter(a => a !== null).length;
-      const pct = Math.round((answeredCount / state.questions.length) * 100);
-      document.getElementById("progressFill").style.width = `${pct}%`;
+      const total = state.questions.length;
+      const modePrefix = state.isRetryMode ? "오답 복습전" : "실전 대결";
+      document.getElementById("quizModePill").textContent = `${modePrefix} · ROUND ${state.currentIndex + 1} / ${total}`;
     }
 
-    // 현재 문항 렌더링
+    function updateDialogue(dlg) {
+      const speakerEl = document.getElementById("dialogueSpeaker");
+      const textEl = document.getElementById("dialogueText");
+      if (dlg.speaker === "student") {
+        speakerEl.textContent = state.nickname;
+        speakerEl.className = "dialogue-speaker speaker-student";
+      } else {
+        speakerEl.textContent = "사회쌤";
+        speakerEl.className = "dialogue-speaker speaker-teacher";
+      }
+      textEl.textContent = dlg.text;
+    }
+
+    function playChalkAttackMotion() {
+      const teacherCard = document.getElementById("teacherCard");
+      const studentCard = document.getElementById("studentCard");
+      const chalk = document.getElementById("chalkProjectile");
+
+      document.getElementById("teacherAvatar").innerHTML = AVATARS.teacherAngry;
+      teacherCard.classList.remove("teacher-angry-throw");
+      void teacherCard.offsetWidth;
+      teacherCard.classList.add("teacher-angry-throw");
+
+      chalk.classList.remove("flying");
+      void chalk.offsetWidth;
+      chalk.classList.add("flying");
+
+      setTimeout(() => {
+        document.getElementById("studentAvatar").innerHTML = AVATARS.studentHurt;
+        studentCard.classList.remove("hit-shake");
+        void studentCard.offsetWidth;
+        studentCard.classList.add("hit-shake");
+
+        const burst = document.createElement("div");
+        burst.className = "impact-burst";
+        burst.textContent = "아야!! -♥1";
+        document.getElementById("studentAvatarWrap").appendChild(burst);
+        setTimeout(() => burst.remove(), 1100);
+      }, 450);
+    }
+
+    function playStudentAttackMotion() {
+      const teacherCard = document.getElementById("teacherCard");
+      document.getElementById("studentAvatar").innerHTML = AVATARS.studentNormal;
+      document.getElementById("teacherAvatar").innerHTML = AVATARS.teacherHurt;
+
+      teacherCard.classList.remove("teacher-damaged");
+      void teacherCard.offsetWidth;
+      teacherCard.classList.add("teacher-damaged");
+
+      const burst = document.createElement("div");
+      burst.className = "impact-burst teacher-hit";
+      burst.textContent = "정답 명중!";
+      document.getElementById("teacherAvatarWrap").appendChild(burst);
+      setTimeout(() => burst.remove(), 1000);
+    }
+
     function renderQuestion() {
       const q = state.questions[state.currentIndex];
       const total = state.questions.length;
+      state.isQuestionAnswered = false;
+
+      resetCharacterPoses();
+      updateBattleStatusUI();
 
       document.getElementById("qNumber").textContent = `문제 ${state.currentIndex + 1} / ${total}`;
       document.getElementById("qUnitTag").textContent = q.unit;
@@ -1770,6 +2344,9 @@
         passageEl.classList.add("hidden");
       }
 
+      document.getElementById("instantFeedback").classList.add("hidden");
+      document.getElementById("btnNextRound").classList.add("hidden");
+
       const optionsList = document.getElementById("optionsList");
       optionsList.innerHTML = "";
       const circleNums = ["①", "②", "③", "④", "⑤"];
@@ -1778,78 +2355,121 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "option-btn";
-        if (state.userAnswers[state.currentIndex] === optIdx) {
-          btn.classList.add("selected");
-        }
         btn.innerHTML = `
           <span class="option-num">${circleNums[optIdx]}</span>
           <span>${optText}</span>
         `;
-        btn.onclick = () => selectOption(optIdx);
+        btn.onclick = () => handleAnswer(optIdx);
         optionsList.appendChild(btn);
       });
-
-      document.getElementById("btnPrev").disabled = state.currentIndex === 0;
-      document.getElementById("btnNext").disabled = state.currentIndex === total - 1;
     }
 
-    // 선지 선택
-    function selectOption(optIdx) {
-      state.userAnswers[state.currentIndex] = optIdx;
-      renderNavDots();
+    function handleAnswer(pickedIdx) {
+      if (state.isQuestionAnswered) return;
+      state.isQuestionAnswered = true;
+
+      const q = state.questions[state.currentIndex];
+      state.userAnswers[state.currentIndex] = pickedIdx;
+      const isCorrect = pickedIdx === q.answer;
+      const circleNums = ["①", "②", "③", "④", "⑤"];
+
+      const buttons = document.querySelectorAll("#optionsList .option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === q.answer) {
+          btn.classList.add("correct-picked");
+        } else if (idx === pickedIdx && !isCorrect) {
+          btn.classList.add("wrong-picked");
+        }
+      });
+
+      const fbBox = document.getElementById("instantFeedback");
+      const fbTitle = document.getElementById("feedbackTitle");
+      const fbDesc = document.getElementById("feedbackDesc");
+      fbBox.classList.remove("hidden", "is-ok", "is-fail");
+
+      if (isCorrect) {
+        state.correctCount++;
+        playStudentAttackMotion();
+        const randomDlg = DIALOGUES.correct[Math.floor(Math.random() * DIALOGUES.correct.length)];
+        updateDialogue(randomDlg);
+
+        fbBox.classList.add("is-ok");
+        fbTitle.textContent = `정답입니다! 사회쌤에게 명중! (${circleNums[q.answer]})`;
+        fbDesc.textContent = q.explanation;
+      } else {
+        state.lives = Math.max(0, state.lives - 1);
+        playChalkAttackMotion();
+
+        if (state.lives === 1) {
+          updateDialogue(DIALOGUES.danger);
+        } else {
+          const randomDlg = DIALOGUES.wrong[Math.floor(Math.random() * DIALOGUES.wrong.length)];
+          updateDialogue(randomDlg);
+        }
+
+        fbBox.classList.add("is-fail");
+        fbTitle.textContent = `오답! 분필 명중으로 하트 1개 감소 (남은 목숨: ♥ ${state.lives}개) · 정답은 ${circleNums[q.answer]}`;
+        fbDesc.textContent = q.explanation;
+      }
+
+      updateBattleStatusUI();
+
+      const nextBtn = document.getElementById("btnNextRound");
+      nextBtn.classList.remove("hidden");
+
+      if (state.lives <= 0) {
+        nextBtn.textContent = "목숨 소진! 대결 결과 확인하기 →";
+      } else if (state.currentIndex >= state.questions.length - 1) {
+        nextBtn.textContent = "최종 승리! 결과 및 랭킹 등록 →";
+      } else {
+        nextBtn.textContent = "다음 라운드 진행 →";
+      }
+    }
+
+    function nextRound() {
+      if (state.lives <= 0 || state.currentIndex >= state.questions.length - 1) {
+        finishBattle();
+        return;
+      }
+      state.currentIndex++;
       renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    // 이전/다음 문제 이동
-    function moveQuestion(delta) {
-      const nextIdx = state.currentIndex + delta;
-      if (nextIdx >= 0 && nextIdx < state.questions.length) {
-        state.currentIndex = nextIdx;
-        renderNavDots();
-        renderQuestion();
-      }
-    }
-
-    // 제출 및 채점
-    async function submitQuiz() {
-      const unanswered = state.userAnswers.filter(a => a === null).length;
-      if (unanswered > 0) {
-        const proceed = confirm(`아직 풀지 않은 문제가 ${unanswered}문항 있습니다. 이대로 제출하고 채점할까요?`);
-        if (!proceed) return;
-      }
-
+    async function finishBattle() {
       clearInterval(state.timerInterval);
       state.elapsedSeconds = Math.max(1, Math.floor((Date.now() - state.startTime) / 1000));
 
-      let correctCount = 0;
+      const total = state.questions.length;
+      const isGameOver = state.lives <= 0;
       const wrongList = [];
 
       state.questions.forEach((q, idx) => {
-        if (state.userAnswers[idx] === q.answer) {
-          correctCount++;
-        } else {
+        if (state.userAnswers[idx] !== q.answer) {
           wrongList.push(q);
         }
       });
 
       state.lastWrongQuestions = wrongList;
-      const total = state.questions.length;
-      const score = Math.round((correctCount / total) * 100);
+      const score = Math.round((state.correctCount / total) * 100);
 
-      // 결과 배너 업데이트
-      document.getElementById("resultTitle").textContent = state.isRetryMode
-        ? `${state.nickname}님의 오답 복습 결과`
-        : `${state.nickname}님의 실전 세트 채점 결과`;
+      const banner = document.getElementById("resultBanner");
+      banner.classList.remove("gameover");
 
-      document.getElementById("resultSubtitle").textContent = wrongList.length === 0
-        ? "완벽합니다! 출제된 모든 문항을 정확히 맞히셨습니다."
-        : `총 ${total}문항 중 ${correctCount}문항 정답, ${wrongList.length}문항 오답입니다. 아래 해설을 확인해 보세요.`;
+      if (isGameOver) {
+        banner.classList.add("gameover");
+        document.getElementById("resultTitle").textContent = "GAME OVER · 하트 5개 모두 소진!";
+        document.getElementById("resultSubtitle").textContent = '사회쌤: "아쉽지만 오늘은 보충수업 당첨! 아래 오답 해설로 복습하고 다시 도전해라!"';
+      } else {
+        document.getElementById("resultTitle").textContent = `VICTORY · ${state.nickname} 승리!`;
+        document.getElementById("resultSubtitle").textContent = `남은 목숨 ♥ ${state.lives}개로 사회쌤과의 20라운드 대결을 완주했습니다!`;
+      }
 
       document.getElementById("statScore").textContent = `${score}점`;
-      document.getElementById("statCorrect").textContent = `${correctCount} / ${total}`;
+      document.getElementById("statCorrect").textContent = `${state.correctCount}/${total} · ♥${state.lives}`;
       document.getElementById("statTime").textContent = formatTime(state.elapsedSeconds);
 
-      // 틀린 문제만 다시 풀기 버튼 설정
       const retryBtn = document.getElementById("btnRetryWrong");
       if (wrongList.length > 0) {
         retryBtn.classList.remove("hidden");
@@ -1858,25 +2478,22 @@
         retryBtn.classList.add("hidden");
       }
 
-      // 정규 15문항 세트일 때만 랭킹 기록 저장
       if (!state.isRetryMode) {
         await saveScoreRecord({
           nickname: state.nickname,
           score: score,
-          correct: correctCount,
+          correct: state.correctCount,
           durationSec: state.elapsedSeconds,
           timestamp: new Date().toISOString()
         });
       }
 
-      // 전체 탭 활성화 후 해설 렌더링
       document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
       document.querySelector('.filter-tab[data-filter="all"]').classList.add("active");
       renderReviewList("all");
       showView("result");
     }
 
-    // 해설 목록 렌더링
     function renderReviewList(filterType) {
       const container = document.getElementById("reviewList");
       container.innerHTML = "";
@@ -1910,13 +2527,13 @@
 
         item.innerHTML = `
           <span class="review-badge ${isCorrect ? "correct" : "wrong"}">
-            ${idx + 1}번 문항 · ${isCorrect ? "정답" : (userAns === null ? "미응답 (오답)" : "오답")}
+            ROUND ${idx + 1} · ${isCorrect ? "정답 (사회쌤 타격)" : (userAns === null ? "미진행 (목숨 소진)" : "오답 (분필 피격 -♥1)")}
           </span>
           <div class="review-stem">${q.stem}</div>
           ${q.passage ? `<div class="q-passage" style="margin-bottom: 12px;">${q.passage}</div>` : ""}
           <ul class="review-options">${optionsHtml}</ul>
           <div class="explanation-box">
-            <strong>해설:</strong> ${q.explanation}
+            <strong>사회쌤 해설:</strong> ${q.explanation}
           </div>
         `;
         container.appendChild(item);
@@ -1933,16 +2550,8 @@
       renderReviewList(filterType);
     }
 
-    // =========================================================================
-    // [랭킹 저장 및 불러오기 (Google Apps Script CORS 최적화)]
-    // =========================================================================
     async function saveScoreRecord(record) {
-      // 로컬 백업 저장
-      const localList = JSON.parse(localStorage.getItem(LOCAL_RANK_KEY) || "[]");
-      localList.push(record);
-      localStorage.setItem(LOCAL_RANK_KEY, JSON.stringify(localList));
-
-      // Google 스프레드시트 전송 (CORS Preflight 우회를 위해 text/plain 사용)
+      if (window.location.protocol === "file:") return;
       if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith("https://")) {
         try {
           await fetch(GOOGLE_SCRIPT_URL.trim(), {
@@ -1957,18 +2566,20 @@
     }
 
     async function fetchRankings() {
+      if (window.location.protocol === "file:") return [];
       if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith("https://")) {
         try {
-          const res = await fetch(GOOGLE_SCRIPT_URL.trim(), { cache: "no-store" });
+          const cacheBusterUrl = `${GOOGLE_SCRIPT_URL.trim()}?t=${Date.now()}`;
+          const res = await fetch(cacheBusterUrl, { cache: "no-store" });
           if (res.ok) {
             const data = await res.json();
             if (Array.isArray(data)) return data;
           }
         } catch (err) {
-          console.warn("스프레드시트 조회 실패, 로컬 데이터로 전환:", err);
+          console.warn("스프레드시트 조회 실패:", err);
         }
       }
-      return JSON.parse(localStorage.getItem(LOCAL_RANK_KEY) || "[]");
+      return [];
     }
 
     async function openRanking() {
@@ -1978,44 +2589,20 @@
 
     async function refreshRanking() {
       const container = document.getElementById("rankingContainer");
-      container.innerHTML = `<div class="empty-state">랭킹 데이터를 불러오는 중입니다...</div>`;
+      container.innerHTML = `<div class="empty-state">TOP 20 랭킹을 불러오는 중입니다...</div>`;
 
-      const rawList = await fetchRankings();
-      if (!rawList || rawList.length === 0) {
+      const topList = await fetchRankings();
+      if (!topList || topList.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
             아직 등록된 기록이 없습니다.<br />
-            첫 번째로 15문제 실전 세트를 완료하고 랭킹 1위에 도전해 보세요!
+            첫 번째로 사회쌤과의 대결을 마치고 랭킹 1위에 도전해 보세요!
           </div>
         `;
         return;
       }
 
-      // 닉네임별 최고 기록만 집계 (점수 높은 순 -> 소요 시간 짧은 순)
-      const bestByUser = new Map();
-      rawList.forEach(item => {
-        if (!item.nickname) return;
-        const key = String(item.nickname).trim();
-        const prev = bestByUser.get(key);
-        if (
-          !prev ||
-          item.score > prev.score ||
-          (item.score === prev.score && item.durationSec < prev.durationSec)
-        ) {
-          bestByUser.set(key, {
-            nickname: key,
-            score: Number(item.score) || 0,
-            correct: Number(item.correct) || 0,
-            durationSec: Number(item.durationSec) || 0
-          });
-        }
-      });
-
-      const sorted = Array.from(bestByUser.values()).sort(
-        (a, b) => (b.score - a.score) || (a.durationSec - b.durationSec)
-      );
-
-      const rowsHtml = sorted.map((row, idx) => {
+      const rowsHtml = topList.slice(0, 20).map((row, idx) => {
         const rank = idx + 1;
         const medalClass = rank <= 3 ? `rank-${rank}` : "";
         const isMe = state.nickname && row.nickname === state.nickname;
