@@ -24,8 +24,6 @@
       --wrong-bg: #F9E6E3;
       --wrong-border: #C25949;
       --wrong-text: #7A2317;
-      --heart-red: #D64545;
-      --heart-empty: #D3C3B4;
       --shadow-sm: 0 2px 8px rgba(42, 27, 18, 0.06);
       --shadow-md: 0 8px 24px rgba(42, 27, 18, 0.12);
       --radius-lg: 18px;
@@ -143,7 +141,7 @@
     /* 시작 화면 */
     .welcome-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.2fr 1fr;
       gap: 28px;
       align-items: stretch;
     }
@@ -158,7 +156,7 @@
     }
 
     .welcome-title {
-      font-size: 1.7rem;
+      font-size: 1.65rem;
       font-weight: 800;
       color: var(--primary);
       line-height: 1.3;
@@ -167,8 +165,8 @@
 
     .welcome-desc {
       color: var(--text-sub);
-      font-size: 0.96rem;
-      margin-bottom: 20px;
+      font-size: 0.95rem;
+      margin-bottom: 18px;
     }
 
     .vs-preview {
@@ -178,8 +176,8 @@
       background: linear-gradient(135deg, #EFE6DB 0%, #E6D6C3 100%);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 20px;
+      padding: 14px;
+      margin-bottom: 18px;
       text-align: center;
     }
 
@@ -187,26 +185,26 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .vs-char-name {
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       color: var(--primary);
     }
 
     .vs-char-sub {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--text-sub);
     }
 
     .vs-badge {
-      font-size: 1.4rem;
+      font-size: 1.3rem;
       font-weight: 900;
       color: var(--wrong-border);
       background: var(--bg-surface);
-      padding: 6px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
       border: 2px solid var(--border);
     }
@@ -215,7 +213,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
     }
 
     .feature-list li {
@@ -223,7 +221,7 @@
       border: 1px solid var(--border);
       padding: 10px 14px;
       border-radius: var(--radius-md);
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       display: flex;
       align-items: flex-start;
       gap: 10px;
@@ -239,7 +237,7 @@
       background-color: var(--bg-surface-sub);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 24px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -259,7 +257,7 @@
 
     .form-input {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: var(--radius-sm);
       border: 1.5px solid var(--border);
       background-color: var(--bg-surface);
@@ -279,20 +277,72 @@
     }
 
     .form-hint {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      margin-top: 6px;
+      margin-top: 5px;
     }
 
     .form-error {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--wrong-text);
       font-weight: 700;
       margin-top: 8px;
       background-color: var(--wrong-bg);
       border: 1px solid var(--wrong-border);
-      padding: 9px 12px;
+      padding: 8px 11px;
       border-radius: var(--radius-sm);
+    }
+
+    /* 세트 선택 카드 버튼 */
+    .set-selector {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .set-option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--bg-surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: left;
+    }
+
+    .set-option:hover {
+      border-color: var(--accent);
+    }
+
+    .set-option.selected {
+      background-color: var(--accent-soft);
+      border-color: var(--primary);
+      box-shadow: 0 2px 6px rgba(93, 58, 36, 0.12);
+    }
+
+    .set-option-title {
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: var(--primary);
+    }
+
+    .set-option-desc {
+      font-size: 0.79rem;
+      color: var(--text-sub);
+    }
+
+    .set-option-badge {
+      background-color: var(--primary);
+      color: #FFFDF9;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      flex-shrink: 0;
     }
 
     .btn-primary {
@@ -302,18 +352,18 @@
       border: none;
       padding: 14px 20px;
       border-radius: var(--radius-md);
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       cursor: pointer;
       transition: background-color 0.2s, transform 0.1s;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background-color: var(--primary-hover);
     }
 
     .btn-primary:disabled {
-      opacity: 0.65;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
@@ -334,7 +384,7 @@
       border-color: var(--accent);
     }
 
-    /* 배틀 스테이지 (상단 대전 UI & 분필 투척 모션 무대) */
+    /* 배틀 스테이지 */
     .battle-arena {
       background: linear-gradient(180deg, #EFE5D8 0%, #E5D4C0 100%);
       border: 2px solid var(--border);
@@ -414,33 +464,14 @@
       border: 1px solid var(--border);
       padding: 2px 12px;
       border-radius: 999px;
-      margin-bottom: 6px;
+      margin-bottom: 4px;
       max-width: 100%;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .hearts-bar {
-      display: flex;
-      justify-content: center;
-      gap: 3px;
-      font-size: 1.15rem;
-      line-height: 1;
-    }
-
-    .heart {
-      color: var(--heart-red);
-      transition: transform 0.25s, color 0.25s;
-      display: inline-block;
-    }
-
-    .heart.lost {
-      color: var(--heart-empty);
-      transform: scale(0.82);
-    }
-
-    .teacher-role-sub {
+    .char-role-sub {
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--text-sub);
@@ -701,6 +732,21 @@
       cursor: default;
     }
 
+    /* 선택만 한 상태 (정답 확인 누르기 전) */
+    .option-btn.pre-selected {
+      background-color: var(--accent-soft);
+      border-color: var(--primary);
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(93, 58, 36, 0.12);
+    }
+
+    .option-btn.pre-selected .option-num {
+      background-color: var(--primary);
+      color: #FFFDF9;
+      border-color: var(--primary);
+    }
+
+    /* 정답 확인 후 정·오답 상태 */
     .option-btn.correct-picked {
       background-color: var(--correct-bg);
       border-color: var(--correct-border);
@@ -773,6 +819,12 @@
       color: var(--text-main);
     }
 
+    .quiz-action-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
     /* 결과 및 해설 화면 */
     .result-banner {
       background: linear-gradient(135deg, #5D3A24 0%, #7C5136 100%);
@@ -781,10 +833,6 @@
       padding: 28px;
       text-align: center;
       margin-bottom: 24px;
-    }
-
-    .result-banner.gameover {
-      background: linear-gradient(135deg, #6E241B 0%, #96382B 100%);
     }
 
     .result-banner h2 {
@@ -826,7 +874,7 @@
 
     .result-actions > button {
       flex: 1;
-      min-width: 200px;
+      min-width: 190px;
     }
 
     .btn-retry {
@@ -965,14 +1013,39 @@
       color: var(--primary);
     }
 
-    /* 랭킹 테이블 */
+    /* 랭킹 테이블 및 세트 탭 */
     .ranking-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       flex-wrap: wrap;
       gap: 10px;
+    }
+
+    .ranking-set-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .rank-set-tab {
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background-color: var(--bg-surface-sub);
+      color: var(--primary);
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .rank-set-tab.active {
+      background-color: var(--primary);
+      color: #FFFDF9;
+      border-color: var(--primary);
     }
 
     #rankingContainer {
@@ -1043,7 +1116,7 @@
       <div class="header-actions">
         <span id="syncStatusBadge" class="sync-status">랭킹 연동 준비 중...</span>
         <button type="button" class="btn-ghost" onclick="showView('welcome')">홈으로</button>
-        <button type="button" class="btn-ghost" onclick="openRanking()">TOP 20 랭킹</button>
+        <button type="button" class="btn-ghost" onclick="openRanking()">세트별 TOP 20</button>
       </div>
     </div>
   </header>
@@ -1053,14 +1126,14 @@
     <section id="view-welcome" class="card">
       <div class="welcome-grid">
         <div>
-          <h2 class="welcome-title">하트 5개로 사회쌤을 이겨라!<br />통합사회2 실전 배틀</h2>
+          <h2 class="welcome-title">50문항 전 범위 완전 정복!<br />세트 1 · 2 · 3 실전 배틀</h2>
           <p class="welcome-desc">
-            50문항 문제 은행에서 매판 무작위 20문제가 출제됩니다. 문제를 틀리면 사회쌤이 분필을 던지니 조심하세요!
+            총 50문제를 15문항 · 15문항 · 20문항 세트로 나누어 겹침 없이 모두 풀어볼 수 있습니다. 원하는 세트를 선택해 사회쌤에게 도전하세요!
           </p>
 
           <div class="vs-preview">
             <div class="vs-char">
-              <svg width="68" height="68" viewBox="0 0 100 100" aria-label="도전자 캐릭터">
+              <svg width="64" height="64" viewBox="0 0 100 100" aria-label="도전자 캐릭터">
                 <circle cx="50" cy="50" r="46" fill="#FFFDF9" stroke="#5D3A24" stroke-width="3"/>
                 <path d="M24 46 C22 72, 28 84, 34 86 L66 86 C72 84, 78 72, 76 46 Z" fill="#3B2314"/>
                 <path d="M26 88 C28 73, 40 69, 50 69 C60 69, 72 73, 74 88 Z" fill="#4A3222"/>
@@ -1075,13 +1148,13 @@
                 <path d="M46 55 Q50 59 54 55" stroke="#2A1B12" stroke-width="2" fill="none" stroke-linecap="round"/>
               </svg>
               <span class="vs-char-name">나 (도전자)</span>
-              <span class="vs-char-sub">목숨 ♥♥♥♥♥ (5개)</span>
+              <span class="vs-char-sub">전 세트 완주 도전</span>
             </div>
 
             <div class="vs-badge">VS</div>
 
             <div class="vs-char">
-              <svg width="68" height="68" viewBox="0 0 100 100" aria-label="사회쌤">
+              <svg width="64" height="64" viewBox="0 0 100 100" aria-label="사회쌤">
                 <circle cx="50" cy="50" r="46" fill="#FFFDF9" stroke="#5D3A24" stroke-width="3"/>
                 <path d="M24 88 C26 72, 38 68, 50 68 C62 68, 74 72, 76 88 Z" fill="#2F241D"/>
                 <polygon points="44,68 56,68 50,82" fill="#FFFDF9"/>
@@ -1102,33 +1175,61 @@
 
           <ul class="feature-list">
             <li>
-              <span class="feature-icon">♥5</span>
-              <div><strong>목숨 5개 서바이벌:</strong> 틀릴 때마다 화난 사회쌤이 분필을 던지며 하트가 1개씩 깨집니다!</div>
+              <span class="feature-icon">50</span>
+              <div><strong>세트 1(15) · 세트 2(15) · 세트 3(20):</strong> 50문항 전체를 빠짐없이 3개 세트로 나누어 완벽 학습합니다.</div>
             </li>
             <li>
-              <span class="feature-icon">20</span>
-              <div><strong>무작위 20라운드 대결:</strong> 50문항 문제 은행에서 매번 새로운 20문제가 출제되며 즉시 정·오답을 판정합니다.</div>
+              <span class="feature-icon">✓</span>
+              <div><strong>신중한 정답 확인 방식:</strong> 선지를 고른 뒤 [정답 확인] 버튼을 눌러야 채점되며, 틀리면 사회쌤의 분필이 날아옵니다!</div>
             </li>
             <li>
               <span class="feature-icon">★</span>
-              <div><strong>명예의 전당 TOP 20:</strong> 완주 점수와 클리어 시간을 기준으로 상위 20명의 순위가 실시간 반영됩니다.</div>
+              <div><strong>세트별 독립 TOP 20 랭킹:</strong> 각 세트마다 별도의 순위표가 집계되어 세트별 최고 기록에 도전할 수 있습니다.</div>
             </li>
           </ul>
         </div>
 
         <div class="start-box">
           <div>
-            <h3 style="color: var(--primary); margin-bottom: 16px; font-size: 1.15rem;">도전자 닉네임 등록</h3>
+            <h3 style="color: var(--primary); margin-bottom: 14px; font-size: 1.15rem;">도전 설정</h3>
+
             <div class="form-group">
-              <label for="inputNickname">내 캐릭터 닉네임 (2~12자)</label>
+              <label>1. 도전할 문제 세트 선택</label>
+              <div class="set-selector" id="setSelector">
+                <button type="button" class="set-option selected" data-set="1" onclick="selectSet('1', this)">
+                  <div>
+                    <div class="set-option-title">세트 1 · IV. 세계화와 평화 (전반)</div>
+                    <div class="set-option-desc">세계도시, 지역화, 다국적 기업, 국제 분쟁</div>
+                  </div>
+                  <span class="set-option-badge">15문항</span>
+                </button>
+                <button type="button" class="set-option" data-set="2" onclick="selectSet('2', this)">
+                  <div>
+                    <div class="set-option-title">세트 2 · 국제 사회 ~ 세계 인구 (중반)</div>
+                    <div class="set-option-desc">국제 행위 주체, 남북·동아시아 갈등, 인구 구조</div>
+                  </div>
+                  <span class="set-option-badge">15문항</span>
+                </button>
+                <button type="button" class="set-option" data-set="3" onclick="selectSet('3', this)">
+                  <div>
+                    <div class="set-option-title">세트 3 · 인구 문제 ~ 지속가능한 삶 (후반)</div>
+                    <div class="set-option-desc">저출생·고령화, 에너지 자원, 기후변화 협약</div>
+                  </div>
+                  <span class="set-option-badge">20문항</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="inputNickname">2. 내 캐릭터 닉네임 (2~12자)</label>
               <input type="text" id="inputNickname" class="form-input" placeholder="예: 사회만점각, 지리요정" maxlength="12" oninput="handleNicknameInput()" />
-              <p class="form-hint">건전한 한글·영문·숫자 닉네임을 입력해 주세요. (비속어·사칭·중복 차단)</p>
+              <p class="form-hint">건전한 한글·영문·숫자만 입력 가능 (비속어·사칭·중복 차단)</p>
               <div id="nickErrorBox" class="form-error hidden"></div>
             </div>
           </div>
 
           <div>
-            <button type="button" id="btnStartQuiz" class="btn-primary" onclick="startNewQuiz()">사회쌤에게 도전하기 (Start!)</button>
+            <button type="button" id="btnStartQuiz" class="btn-primary" onclick="startNewQuiz()">세트 1 도전하기 (Start!)</button>
           </div>
         </div>
       </div>
@@ -1140,44 +1241,42 @@
         <div id="chalkProjectile" class="chalk-projectile"></div>
 
         <div class="battle-top-info">
-          <span id="quizModePill">ROUND 1 / 20</span>
+          <span id="quizModePill">세트 1 · ROUND 1 / 15</span>
           <span id="timerLabel">경과 시간: 00:00</span>
         </div>
 
         <div class="battle-stage-grid">
-          <!-- 왼쪽: 내 캐릭터 + 아래 본인 닉네임 -->
+          <!-- 왼쪽: 내 캐릭터 + 아래 본인 닉네임 (체력바 없음) -->
           <div id="studentCard" class="fighter-box student">
             <div class="fighter-avatar-wrap" id="studentAvatarWrap">
               <div class="fighter-avatar" id="studentAvatar"></div>
             </div>
             <div id="studentNameLabel" class="char-nickname-tag">도전자</div>
-            <div id="heartsBar" class="hearts-bar" title="남은 목숨">
-              <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
-            </div>
+            <span id="studentScoreSub" class="char-role-sub">현재 정답: 0개</span>
           </div>
 
           <div class="battle-center-zone">
             <div class="battle-center-vs">VS</div>
           </div>
 
-          <!-- 오른쪽: 사회쌤 (체력바 제거) -->
+          <!-- 오른쪽: 사회쌤 (체력바 없음) -->
           <div id="teacherCard" class="fighter-box teacher">
             <div class="fighter-avatar-wrap" id="teacherAvatarWrap">
               <div class="fighter-avatar" id="teacherAvatar"></div>
             </div>
             <div class="char-nickname-tag">사회쌤</div>
-            <span class="teacher-role-sub">출제자 보스</span>
+            <span class="char-role-sub">출제자 보스</span>
           </div>
         </div>
 
         <div class="dialogue-bar">
           <span id="dialogueSpeaker" class="dialogue-speaker speaker-teacher">사회쌤</span>
-          <span id="dialogueText">"자, 교과서 덮고! 20문제 다 맞히기 전엔 집에 못 간다?"</span>
+          <span id="dialogueText">"자, 교과서 덮고! 끝까지 집중해서 풀어보자!"</span>
         </div>
       </div>
 
       <div class="question-header">
-        <span id="qNumber" class="q-number">문제 1 / 20</span>
+        <span id="qNumber" class="q-number">문제 1 / 15</span>
         <span id="qUnitTag" class="q-unit-tag">IV. 세계화와 평화</span>
       </div>
 
@@ -1190,9 +1289,12 @@
         <div id="feedbackDesc" class="feedback-desc"></div>
       </div>
 
-      <div style="display: flex; justify-content: flex-end;">
-        <button type="button" id="btnNextRound" class="btn-primary hidden" style="width: auto; padding: 13px 26px;" onclick="nextRound()">
-          다음 라운드 진행 →
+      <div class="quiz-action-bar">
+        <button type="button" id="btnConfirmAnswer" class="btn-primary" style="width: auto; padding: 13px 28px;" disabled onclick="confirmAnswer()">
+          정답 확인
+        </button>
+        <button type="button" id="btnNextRound" class="btn-primary hidden" style="width: auto; padding: 13px 28px;" onclick="nextRound()">
+          다음 문제 →
         </button>
       </div>
     </section>
@@ -1200,16 +1302,16 @@
     <!-- 3. 결과 및 오답 풀이 화면 -->
     <section id="view-result" class="card hidden">
       <div id="resultBanner" class="result-banner">
-        <h2 id="resultTitle">대결 결과 리포트</h2>
+        <h2 id="resultTitle">세트 1 대결 결과 리포트</h2>
         <p id="resultSubtitle">수고하셨습니다! 아래에서 정답과 오답 해설을 확인하세요.</p>
         <div class="score-stats">
           <div class="stat-box">
-            <div class="stat-label">최종 점수</div>
+            <div class="stat-label">환산 점수</div>
             <div id="statScore" class="stat-val">0점</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">정답 수 / 남은 목숨</div>
-            <div id="statCorrect" class="stat-val">0문항 / ♥0</div>
+            <div class="stat-label">정답 수</div>
+            <div id="statCorrect" class="stat-val">0 / 15</div>
           </div>
           <div class="stat-box">
             <div class="stat-label">소요 시간</div>
@@ -1222,16 +1324,16 @@
         <button type="button" id="btnRetryWrong" class="btn-retry hidden" onclick="startWrongRetry()">
           틀린 문제만 다시 풀기 (0문항)
         </button>
-        <button type="button" class="btn-primary" style="flex: 1;" onclick="startNewQuiz()">
-          사회쌤에게 재도전 (새 20문제)
+        <button type="button" id="btnRetrySameSet" class="btn-primary" style="flex: 1;" onclick="startNewQuiz()">
+          같은 세트 다시 도전
         </button>
         <button type="button" class="btn-secondary" onclick="openRanking()">
-          TOP 20 랭킹 확인
+          세트별 TOP 20 랭킹
         </button>
       </div>
 
       <div class="filter-bar">
-        <h3 style="color: var(--primary); font-size: 1.1rem;">대결 기록 및 문항별 해설</h3>
+        <h3 style="color: var(--primary); font-size: 1.1rem;">문항별 정·오답 및 해설</h3>
         <div class="filter-tabs">
           <button type="button" class="filter-tab active" data-filter="all" onclick="filterReview('all', this)">전체 보기</button>
           <button type="button" class="filter-tab" data-filter="wrong" onclick="filterReview('wrong', this)">오답만 보기</button>
@@ -1242,19 +1344,25 @@
       <div id="reviewList" class="review-list"></div>
     </section>
 
-    <!-- 4. 참여자 랭킹 화면 -->
+    <!-- 4. 세트별 참여자 랭킹 화면 -->
     <section id="view-ranking" class="card hidden">
       <div class="ranking-header">
         <div>
-          <h2 style="color: var(--primary); font-size: 1.4rem;">명예의 전당 TOP 20</h2>
+          <h2 style="color: var(--primary); font-size: 1.4rem;">세트별 명예의 전당 TOP 20</h2>
           <p id="rankingSubDesc" style="color: var(--text-sub); font-size: 0.9rem;">
-            사회쌤과의 정규 20라운드 대결 기준 상위 20명 순위입니다. (동점 시 빠른 시간 순)
+            각 세트별 최고 기록 상위 20명 순위입니다. (동점 시 풀이 시간이 짧은 순)
           </p>
         </div>
         <div style="display: flex; gap: 8px;">
           <button type="button" class="btn-secondary" onclick="refreshRanking()">새로고침</button>
-          <button type="button" class="btn-primary" style="width: auto; padding: 10px 18px;" onclick="startNewQuiz()">도전하기</button>
+          <button type="button" class="btn-primary" style="width: auto; padding: 10px 18px;" onclick="showView('welcome')">세트 선택하기</button>
         </div>
+      </div>
+
+      <div class="ranking-set-tabs" id="rankingSetTabs">
+        <button type="button" class="rank-set-tab active" data-rset="1" onclick="switchRankingSet('1', this)">세트 1 랭킹 (15문항)</button>
+        <button type="button" class="rank-set-tab" data-rset="2" onclick="switchRankingSet('2', this)">세트 2 랭킹 (15문항)</button>
+        <button type="button" class="rank-set-tab" data-rset="3" onclick="switchRankingSet('3', this)">세트 3 랭킹 (20문항)</button>
       </div>
 
       <div id="rankingContainer"></div>
@@ -1289,7 +1397,6 @@
       if (/^[0-9\s]+$/.test(trimmed)) {
         return { valid: false, reason: "숫자만으로 이루어진 닉네임은 사용할 수 없습니다." };
       }
-      // 공백과 숫자를 제거한 뒤 금지어 대조 (예: '시1발', '시 발' 우회 차단)
       const normalized = trimmed.toLowerCase().replace(/[\s0-9]/g, "");
       const hasBadWord = BAD_WORDS.some(word => normalized.includes(word));
       if (hasBadWord) {
@@ -1322,7 +1429,8 @@
     };
 
     const DIALOGUES = {
-      start: { speaker: "teacher", text: '"자, 교과서 덮고! 20문제 다 풀기 전엔 집에 못 간다?"' },
+      start: { speaker: "teacher", text: '"자, 교과서 덮고! 선지 신중하게 고른 뒤 [정답 확인]을 눌러봐!"' },
+      selected: { speaker: "student", text: '"음... 이 답이 맞는 것 같은데! [정답 확인] 버튼을 눌러볼까?"' },
       correct: [
         { speaker: "student", text: '"정답! 이 정도는 수업 시간에 다 필기해 뒀다구요!"' },
         { speaker: "student", text: '"사회쌤, 함정 선지 다 보였어요! 다음 문제 내주세요!"' },
@@ -1330,14 +1438,16 @@
         { speaker: "teacher", text: '"크헉! 제법인데?! 학습지를 아주 꼼꼼히 복습했구나!"' }
       ],
       wrong: [
-        { speaker: "teacher", text: '"에잇! 수업 시간에 별표 치라고 했지?! (분필 투척!) 하트 하나 깎인다!"' },
+        { speaker: "teacher", text: '"에잇! 수업 시간에 별표 치라고 했지?! (분필 투척!)"' },
         { speaker: "student", text: '"아야!! 쌤 분필 아파요...!! 다음 문제는 꼭 맞힐게요!"' },
         { speaker: "teacher", text: '"거기 함정에 딱 걸렸네! (분필 휙!) 해설 똑바로 읽어!"' },
-        { speaker: "student", text: '"으악, 이마에 분필 맞았어...! 남은 하트로 꼭 만회할게요!"' }
-      ],
-      danger: { speaker: "teacher", text: '"목숨이 딱 1개 남았다! 한 번만 더 틀리면 분필 한 통 다 날아간다!"' }
+        { speaker: "student", text: '"으악, 이마에 분필 맞았어...! 다음엔 안 틀릴 거예요!"' }
+      ]
     };
 
+    // =========================================================================
+    // [50문항 5지 선다 문제 은행] (세트1: 1~15 / 세트2: 16~30 / 세트3: 31~50)
+    // =========================================================================
     const QUESTION_BANK = [
       {
         id: 1,
@@ -2055,19 +2165,25 @@
       }
     ];
 
+    const SET_RANGES = {
+      "1": { start: 0, end: 15, label: "세트 1" },   // 1~15번 (15문항)
+      "2": { start: 15, end: 30, label: "세트 2" },  // 16~30번 (15문항)
+      "3": { start: 30, end: 50, label: "세트 3" }   // 31~50번 (20문항)
+    };
+
     const MY_NICK_KEY = "tongsa2_my_owned_nick";
-    const QUIZ_SIZE = 20;
-    const MAX_LIVES = 5;
 
     let state = {
+      selectedSet: "1",
+      rankingSet: "1",
       nickname: "",
       isRetryMode: false,
       questions: [],
       userAnswers: [],
       currentIndex: 0,
-      lives: MAX_LIVES,
+      pendingChoice: null,
       correctCount: 0,
-      isQuestionAnswered: false,
+      isQuestionConfirmed: false,
       startTime: null,
       elapsedSeconds: 0,
       timerInterval: null,
@@ -2088,10 +2204,17 @@
       } catch (e) {}
     });
 
+    function selectSet(setId, btnEl) {
+      state.selectedSet = String(setId);
+      document.querySelectorAll("#setSelector .set-option").forEach(el => el.classList.remove("selected"));
+      btnEl.classList.add("selected");
+      document.getElementById("btnStartQuiz").textContent = `세트 ${setId} 도전하기 (Start!)`;
+    }
+
     function updateSyncBadge() {
       const badge = document.getElementById("syncStatusBadge");
       if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith("https://")) {
-        badge.textContent = "실시간 TOP 20 연동됨";
+        badge.textContent = "세트별 TOP 20 연동됨";
       } else {
         badge.textContent = "로컬 모드";
       }
@@ -2136,7 +2259,7 @@
       return `${m}:${s}`;
     }
 
-    async function fetchTakenNicknames() {
+    async function fetchTakenNicknames(setId) {
       if (window.location.protocol === "file:") {
         return [];
       }
@@ -2146,7 +2269,7 @@
       try {
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 3000);
-        const url = `${GOOGLE_SCRIPT_URL.trim()}?mode=nicknames&t=${Date.now()}`;
+        const url = `${GOOGLE_SCRIPT_URL.trim()}?mode=nicknames&set=${encodeURIComponent(setId)}&t=${Date.now()}`;
         const res = await fetch(url, { cache: "no-store", signal: controller.signal });
         clearTimeout(timeoutId);
         if (res.ok) {
@@ -2187,16 +2310,16 @@
           startBtn.textContent = "닉네임 중복 확인 중...";
         }
 
-        const takenList = await fetchTakenNicknames();
+        const takenList = await fetchTakenNicknames(state.selectedSet);
 
         if (startBtn) {
           startBtn.disabled = false;
-          startBtn.textContent = "사회쌤에게 도전하기 (Start!)";
+          startBtn.textContent = `세트 ${state.selectedSet} 도전하기 (Start!)`;
         }
 
         if (takenList.includes(candidate.toLowerCase())) {
           showView("welcome");
-          showNickError(`"${candidate}"은(는) 이미 다른 참여자가 사용 중인 닉네임입니다. 다른 닉네임을 설정해 주세요.`, true);
+          showNickError(`"${candidate}"은(는) 세트 ${state.selectedSet}에서 이미 다른 참여자가 사용 중인 닉네임입니다.`, true);
           return;
         }
       }
@@ -2207,7 +2330,9 @@
         localStorage.setItem(MY_NICK_KEY, candidate);
       } catch (e) {}
 
-      const selectedQuestions = shuffleArray(QUESTION_BANK).slice(0, QUIZ_SIZE);
+      const range = SET_RANGES[state.selectedSet] || SET_RANGES["1"];
+      const setPool = QUESTION_BANK.slice(range.start, range.end);
+      const selectedQuestions = shuffleArray(setPool);
       initBattleSession(selectedQuestions, false);
     }
 
@@ -2232,9 +2357,9 @@
       state.questions = questions;
       state.userAnswers = new Array(questions.length).fill(null);
       state.currentIndex = 0;
-      state.lives = MAX_LIVES;
+      state.pendingChoice = null;
       state.correctCount = 0;
-      state.isQuestionAnswered = false;
+      state.isQuestionConfirmed = false;
       state.startTime = Date.now();
       state.elapsedSeconds = 0;
 
@@ -2255,16 +2380,10 @@
     }
 
     function updateBattleStatusUI() {
-      const heartsBar = document.getElementById("heartsBar");
-      let heartsHtml = "";
-      for (let i = 1; i <= MAX_LIVES; i++) {
-        heartsHtml += `<span class="heart ${i <= state.lives ? "" : "lost"}">♥</span>`;
-      }
-      heartsBar.innerHTML = heartsHtml;
-
       const total = state.questions.length;
-      const modePrefix = state.isRetryMode ? "오답 복습전" : "실전 대결";
+      const modePrefix = state.isRetryMode ? `세트 ${state.selectedSet} 오답 복습` : `세트 ${state.selectedSet}`;
       document.getElementById("quizModePill").textContent = `${modePrefix} · ROUND ${state.currentIndex + 1} / ${total}`;
+      document.getElementById("studentScoreSub").textContent = `현재 정답: ${state.correctCount}개`;
     }
 
     function updateDialogue(dlg) {
@@ -2302,7 +2421,7 @@
 
         const burst = document.createElement("div");
         burst.className = "impact-burst";
-        burst.textContent = "아야!! -♥1";
+        burst.textContent = "아야!! 분필 명중";
         document.getElementById("studentAvatarWrap").appendChild(burst);
         setTimeout(() => burst.remove(), 1100);
       }, 450);
@@ -2327,7 +2446,8 @@
     function renderQuestion() {
       const q = state.questions[state.currentIndex];
       const total = state.questions.length;
-      state.isQuestionAnswered = false;
+      state.isQuestionConfirmed = false;
+      state.pendingChoice = null;
 
       resetCharacterPoses();
       updateBattleStatusUI();
@@ -2345,7 +2465,12 @@
       }
 
       document.getElementById("instantFeedback").classList.add("hidden");
-      document.getElementById("btnNextRound").classList.add("hidden");
+
+      const confirmBtn = document.getElementById("btnConfirmAnswer");
+      const nextBtn = document.getElementById("btnNextRound");
+      confirmBtn.classList.remove("hidden");
+      confirmBtn.disabled = true;
+      nextBtn.classList.add("hidden");
 
       const optionsList = document.getElementById("optionsList");
       optionsList.innerHTML = "";
@@ -2359,15 +2484,31 @@
           <span class="option-num">${circleNums[optIdx]}</span>
           <span>${optText}</span>
         `;
-        btn.onclick = () => handleAnswer(optIdx);
+        btn.onclick = () => selectOption(optIdx);
         optionsList.appendChild(btn);
       });
     }
 
-    function handleAnswer(pickedIdx) {
-      if (state.isQuestionAnswered) return;
-      state.isQuestionAnswered = true;
+    // 1단계: 선지 선택 (정답 확인 전까지 변경 가능)
+    function selectOption(optIdx) {
+      if (state.isQuestionConfirmed) return;
+      state.pendingChoice = optIdx;
 
+      const buttons = document.querySelectorAll("#optionsList .option-btn");
+      buttons.forEach((btn, idx) => {
+        btn.classList.toggle("pre-selected", idx === optIdx);
+      });
+
+      document.getElementById("btnConfirmAnswer").disabled = false;
+      updateDialogue(DIALOGUES.selected);
+    }
+
+    // 2단계: [정답 확인] 버튼 클릭 시 정·오답 채점 및 연출 실행
+    function confirmAnswer() {
+      if (state.isQuestionConfirmed || state.pendingChoice === null) return;
+      state.isQuestionConfirmed = true;
+
+      const pickedIdx = state.pendingChoice;
       const q = state.questions[state.currentIndex];
       state.userAnswers[state.currentIndex] = pickedIdx;
       const isCorrect = pickedIdx === q.answer;
@@ -2376,6 +2517,7 @@
       const buttons = document.querySelectorAll("#optionsList .option-btn");
       buttons.forEach((btn, idx) => {
         btn.disabled = true;
+        btn.classList.remove("pre-selected");
         if (idx === q.answer) {
           btn.classList.add("correct-picked");
         } else if (idx === pickedIdx && !isCorrect) {
@@ -2398,37 +2540,30 @@
         fbTitle.textContent = `정답입니다! 사회쌤에게 명중! (${circleNums[q.answer]})`;
         fbDesc.textContent = q.explanation;
       } else {
-        state.lives = Math.max(0, state.lives - 1);
         playChalkAttackMotion();
-
-        if (state.lives === 1) {
-          updateDialogue(DIALOGUES.danger);
-        } else {
-          const randomDlg = DIALOGUES.wrong[Math.floor(Math.random() * DIALOGUES.wrong.length)];
-          updateDialogue(randomDlg);
-        }
+        const randomDlg = DIALOGUES.wrong[Math.floor(Math.random() * DIALOGUES.wrong.length)];
+        updateDialogue(randomDlg);
 
         fbBox.classList.add("is-fail");
-        fbTitle.textContent = `오답! 분필 명중으로 하트 1개 감소 (남은 목숨: ♥ ${state.lives}개) · 정답은 ${circleNums[q.answer]}`;
+        fbTitle.textContent = `오답입니다! 사회쌤의 분필이 날아왔습니다! · 정답은 ${circleNums[q.answer]}`;
         fbDesc.textContent = q.explanation;
       }
 
       updateBattleStatusUI();
 
+      document.getElementById("btnConfirmAnswer").classList.add("hidden");
       const nextBtn = document.getElementById("btnNextRound");
       nextBtn.classList.remove("hidden");
 
-      if (state.lives <= 0) {
-        nextBtn.textContent = "목숨 소진! 대결 결과 확인하기 →";
-      } else if (state.currentIndex >= state.questions.length - 1) {
-        nextBtn.textContent = "최종 승리! 결과 및 랭킹 등록 →";
+      if (state.currentIndex >= state.questions.length - 1) {
+        nextBtn.textContent = "대결 완료! 최종 결과 및 랭킹 등록 →";
       } else {
-        nextBtn.textContent = "다음 라운드 진행 →";
+        nextBtn.textContent = "다음 문제 →";
       }
     }
 
     function nextRound() {
-      if (state.lives <= 0 || state.currentIndex >= state.questions.length - 1) {
+      if (state.currentIndex >= state.questions.length - 1) {
         finishBattle();
         return;
       }
@@ -2442,7 +2577,6 @@
       state.elapsedSeconds = Math.max(1, Math.floor((Date.now() - state.startTime) / 1000));
 
       const total = state.questions.length;
-      const isGameOver = state.lives <= 0;
       const wrongList = [];
 
       state.questions.forEach((q, idx) => {
@@ -2454,20 +2588,16 @@
       state.lastWrongQuestions = wrongList;
       const score = Math.round((state.correctCount / total) * 100);
 
-      const banner = document.getElementById("resultBanner");
-      banner.classList.remove("gameover");
+      document.getElementById("resultTitle").textContent = state.isRetryMode
+        ? `세트 ${state.selectedSet} 오답 복습 완료!`
+        : `세트 ${state.selectedSet} 대결 완주 리포트`;
 
-      if (isGameOver) {
-        banner.classList.add("gameover");
-        document.getElementById("resultTitle").textContent = "GAME OVER · 하트 5개 모두 소진!";
-        document.getElementById("resultSubtitle").textContent = '사회쌤: "아쉽지만 오늘은 보충수업 당첨! 아래 오답 해설로 복습하고 다시 도전해라!"';
-      } else {
-        document.getElementById("resultTitle").textContent = `VICTORY · ${state.nickname} 승리!`;
-        document.getElementById("resultSubtitle").textContent = `남은 목숨 ♥ ${state.lives}개로 사회쌤과의 20라운드 대결을 완주했습니다!`;
-      }
+      document.getElementById("resultSubtitle").textContent = wrongList.length === 0
+        ? `${state.nickname}님 완벽합니다! 세트 ${state.selectedSet}의 모든 문항을 맞히셨습니다!`
+        : `총 ${total}문항 중 ${state.correctCount}문항 정답, ${wrongList.length}문항 오답입니다. 아래 해설을 확인해 보세요.`;
 
       document.getElementById("statScore").textContent = `${score}점`;
-      document.getElementById("statCorrect").textContent = `${state.correctCount}/${total} · ♥${state.lives}`;
+      document.getElementById("statCorrect").textContent = `${state.correctCount} / ${total}`;
       document.getElementById("statTime").textContent = formatTime(state.elapsedSeconds);
 
       const retryBtn = document.getElementById("btnRetryWrong");
@@ -2478,12 +2608,15 @@
         retryBtn.classList.add("hidden");
       }
 
+      document.getElementById("btnRetrySameSet").textContent = `세트 ${state.selectedSet} 다시 도전`;
+
       if (!state.isRetryMode) {
         await saveScoreRecord({
           nickname: state.nickname,
           score: score,
           correct: state.correctCount,
           durationSec: state.elapsedSeconds,
+          set: state.selectedSet,
           timestamp: new Date().toISOString()
         });
       }
@@ -2527,7 +2660,7 @@
 
         item.innerHTML = `
           <span class="review-badge ${isCorrect ? "correct" : "wrong"}">
-            ROUND ${idx + 1} · ${isCorrect ? "정답 (사회쌤 타격)" : (userAns === null ? "미진행 (목숨 소진)" : "오답 (분필 피격 -♥1)")}
+            ROUND ${idx + 1} · ${isCorrect ? "정답 (사회쌤 타격)" : "오답 (분필 피격)"}
           </span>
           <div class="review-stem">${q.stem}</div>
           ${q.passage ? `<div class="q-passage" style="margin-bottom: 12px;">${q.passage}</div>` : ""}
@@ -2565,11 +2698,11 @@
       }
     }
 
-    async function fetchRankings() {
+    async function fetchRankings(setId) {
       if (window.location.protocol === "file:") return [];
       if (GOOGLE_SCRIPT_URL && GOOGLE_SCRIPT_URL.trim().startsWith("https://")) {
         try {
-          const cacheBusterUrl = `${GOOGLE_SCRIPT_URL.trim()}?t=${Date.now()}`;
+          const cacheBusterUrl = `${GOOGLE_SCRIPT_URL.trim()}?set=${encodeURIComponent(setId)}&t=${Date.now()}`;
           const res = await fetch(cacheBusterUrl, { cache: "no-store" });
           if (res.ok) {
             const data = await res.json();
@@ -2583,20 +2716,32 @@
     }
 
     async function openRanking() {
+      state.rankingSet = state.selectedSet || "1";
+      document.querySelectorAll("#rankingSetTabs .rank-set-tab").forEach(tab => {
+        tab.classList.toggle("active", tab.getAttribute("data-rset") === state.rankingSet);
+      });
       showView("ranking");
+      await refreshRanking();
+    }
+
+    async function switchRankingSet(setId, tabEl) {
+      state.rankingSet = String(setId);
+      document.querySelectorAll("#rankingSetTabs .rank-set-tab").forEach(t => t.classList.remove("active"));
+      tabEl.classList.add("active");
       await refreshRanking();
     }
 
     async function refreshRanking() {
       const container = document.getElementById("rankingContainer");
-      container.innerHTML = `<div class="empty-state">TOP 20 랭킹을 불러오는 중입니다...</div>`;
+      const setTotalCount = state.rankingSet === "3" ? 20 : 15;
+      container.innerHTML = `<div class="empty-state">세트 ${state.rankingSet} TOP 20 랭킹을 불러오는 중입니다...</div>`;
 
-      const topList = await fetchRankings();
+      const topList = await fetchRankings(state.rankingSet);
       if (!topList || topList.length === 0) {
         container.innerHTML = `
           <div class="empty-state">
-            아직 등록된 기록이 없습니다.<br />
-            첫 번째로 사회쌤과의 대결을 마치고 랭킹 1위에 도전해 보세요!
+            아직 세트 ${state.rankingSet}에 등록된 기록이 없습니다.<br />
+            첫 번째로 세트 ${state.rankingSet} 대결을 마치고 랭킹 1위에 도전해 보세요!
           </div>
         `;
         return;
@@ -2610,7 +2755,7 @@
           <tr class="${isMe ? "me-row" : ""}">
             <td><span class="rank-medal ${medalClass}">${rank}위</span></td>
             <td>${escapeHtml(row.nickname)} ${isMe ? "(나)" : ""}</td>
-            <td><strong>${row.score}점</strong> (${row.correct}/${QUIZ_SIZE})</td>
+            <td><strong>${row.score}점</strong> (${row.correct}/${setTotalCount})</td>
             <td>${formatTime(row.durationSec)}</td>
           </tr>
         `;
